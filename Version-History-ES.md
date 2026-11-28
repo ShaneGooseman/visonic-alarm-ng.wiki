@@ -7,6 +7,16 @@ Este fork se versiona de forma independiente del proyecto original. La versión 
 - Historial canónico de cambios: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
 - Todas las releases: [Releases](https://github.com/ShaneGooseman/visonic/releases)
 
+## `1.1.8` — 2026-11-29
+
+Release: [`v1.1.8`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.8)
+
+Corrección estética de la entidad de imagen de las PIR con cámara. No cambia nada en la comunicación con el panel.
+
+### Corregido
+- **La entidad `image` no tenía icono.** Se crea en cuanto se enrola un sensor de tipo cámara, pero hasta que el panel envía una captura no hay nada que pintar, y una entidad image sin `entity_picture` y sin icono deja la fila en blanco en el frontend. Ahora define `mdi:cctv`; una captura sigue teniendo prioridad.
+- **`Desconocido` es el estado esperado mientras no haya captura:** `hasJPG`/`jpg_data`/`jpg_time` arrancan vacíos al reconstruirse el dispositivo (`helper.py:316-318`) y el último frame no se persiste, así que tras cada reinicio la entidad vuelve a `unknown` hasta que el PIR envíe uno nuevo.
+
 ## `1.1.7` — 2026-11-29
 
 Release: [`v1.1.7`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.7)

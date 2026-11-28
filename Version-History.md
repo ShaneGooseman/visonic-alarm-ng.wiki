@@ -7,6 +7,16 @@ This fork is versioned independently from the upstream project. The version that
 - Canonical change history: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
 - All releases: [Releases](https://github.com/ShaneGooseman/visonic/releases)
 
+## `1.1.8` — 2026-11-29
+
+Release: [`v1.1.8`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.8)
+
+Cosmetic fix for the camera PIR image entity. No change to how the integration talks to the panel.
+
+### Fixed
+- **The `image` entity had no icon.** It is created as soon as a camera-type sensor is enrolled, but until the panel sends a frame there is nothing to render, and an image entity without `entity_picture` and without an icon leaves the row blank in the frontend. It now defines `mdi:cctv`; a captured frame still takes priority.
+- **`unknown` is the expected state while there is no capture:** `hasJPG`/`jpg_data`/`jpg_time` start empty when the device object is rebuilt (`helper.py:316-318`) and the last frame is not persisted, so after every restart the entity returns to `unknown` until the PIR sends a new one.
+
 ## `1.1.7` — 2026-11-29
 
 Release: [`v1.1.7`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.7)
