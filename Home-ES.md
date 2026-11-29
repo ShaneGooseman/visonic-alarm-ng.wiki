@@ -2,7 +2,7 @@
 
 # Panel de Alarma Visonic para Home Assistant
 
-**Versión actual:** [`1.1.12`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.12) — [notas de la release](https://github.com/ShaneGooseman/visonic/wiki/Version-History-ES) · [Historial de cambios](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
+**Versión actual:** [`1.1.14`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.14) — [notas de la release](https://github.com/ShaneGooseman/visonic/wiki/Version-History-ES) · [Historial de cambios](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
 
 **Integración personalizada local** para Home Assistant (bifurcada de [davesmeghead/visonic](https://github.com/davesmeghead/visonic) y mantenida en [ShaneGooseman/visonic](https://github.com/ShaneGooseman/visonic)).
 
@@ -37,6 +37,7 @@ Este fork se versiona de forma independiente del proyecto original. La versión 
 
 | Versión | Fecha | Novedades |
 |---|---|---|
+| [`1.1.14`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.14) | 2026-11-29 | El número de imágenes es configurable (campo `count` del servicio, por defecto 10) y desaparece el jpg feedback: el panel responde con un código de rechazo en lugar de con las fotos. |
 | [`1.1.12`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.12) | 2026-11-29 | Reactiva el **jpg feedback** (`Send.IMAGE_FB`) que el panel espera tras acusar recibo de la petición de imagen: el intercambio se quedaba en el `AD` y no llegaba ninguna foto. |
 | [`1.1.11`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.11) | 2026-11-29 | Botón **Capture Image** en el dispositivo de cada PIR con cámara, para pedir la imagen sin usar el servicio ni el `entity_id`. |
 | [`1.1.10`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.10) | 2026-11-29 | El servicio de imagen bajo demanda informa de su resultado: el éxito se registra y un rechazo ahora dice la causa en lugar de no hacer nada. |

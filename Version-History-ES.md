@@ -7,6 +7,27 @@ Este fork se versiona de forma independiente del proyecto original. La versión 
 - Historial canónico de cambios: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
 - Todas las releases: [Releases](https://github.com/ShaneGooseman/visonic/releases)
 
+## `1.1.14` — 2026-11-29
+
+Release: [`v1.1.14`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.14)
+
+El número de imágenes es configurable y desaparece el feedback que el panel no esperaba. Corrige la hipótesis de
+`1.1.12` con los registros de `visonic_proxy`: el panel responde `ad 0d 0b 00 …` (un código de estado/rechazo, idéntico
+pidiendo 10 que 11 imágenes) y nunca manda las fotos.
+
+### Corregido
+- Ya no se envía `Send.IMAGE_FB`: el panel no lo espera. Se conserva la definición del comando y `_handle_msgtypeAD` registra el byte de estado con su significado (`0x0b` = rechazada).
+- El byte del count vuelve al valor de la plantilla (10); el fork lo sobrescribía con 11.
+
+### Añadido
+- Campo opcional `count` (1 a 11, por defecto 10) en `visonic.alarm_sensor_image`, traducido, para probar valores sin publicar versión.
+- `tests/test_image_request_frame.py` (5 pruebas) que fijan el encoding de la petición.
+
+### Sigue abierto
+- **Numeración de zona** (base 0 frente a 1) y **captura bajo demanda / VOD desactivada en el panel** para esa zona.
+
+> El tag `v1.1.13` se publicó sin release y solo difería en una prueba; esta versión lo sustituye.
+
 ## `1.1.12` — 2026-11-29
 
 Release: [`v1.1.12`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.12)
