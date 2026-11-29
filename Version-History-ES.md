@@ -7,6 +7,20 @@ Este fork se versiona de forma independiente del proyecto original. La versión 
 - Historial canónico de cambios: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
 - Todas las releases: [Releases](https://github.com/ShaneGooseman/visonic/releases)
 
+## `1.1.11` — 2026-11-29
+
+Release: [`v1.1.11`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.11)
+
+Botón de captura en el dispositivo de cada PIR con cámara.
+
+### Añadido
+- **Botón «Capture Image»** en el mismo dispositivo que la entidad `image` de cada PIR con cámara (`button.<zona>_capture_image`). Envía la misma petición que `visonic.alarm_sensor_image`, así que la captura está a un toque desde la página del sensor. No disponible si el panel no está conectado o el sensor ya no está enrolado.
+- `tests/ha/test_capture_button.py` (5 pruebas). La capa de Home Assistant pasa a **19 pruebas**.
+
+### Notas
+- El botón no devuelve la imagen: el panel la envía de forma asíncrona y aparece en la entidad `image` del mismo dispositivo.
+- El stub de `Platform` de `tests/test_options_flow.py` tuvo que aprender `BUTTON`; la suite lo detectó antes de publicar.
+
 ## `1.1.10` — 2026-11-29
 
 Release: [`v1.1.10`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.10)
