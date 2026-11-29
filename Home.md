@@ -2,7 +2,7 @@
 
 # Visonic Alarm Panel for Home Assistant
 
-**Current version:** [`1.1.14`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.14) — [release notes](https://github.com/ShaneGooseman/visonic/wiki/Version-History) · [Changelog](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
+**Current version:** [`1.1.15`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.15) — [release notes](https://github.com/ShaneGooseman/visonic/wiki/Version-History) · [Changelog](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
 
 A local **Custom Integration** for Home Assistant (forked from [davesmeghead/visonic](https://github.com/davesmeghead/visonic) and maintained at [ShaneGooseman/visonic](https://github.com/ShaneGooseman/visonic)).
 
@@ -37,6 +37,7 @@ This fork is versioned independently from the upstream project. The version disp
 
 | Version | Date | Highlights |
 |---|---|---|
+| [`1.1.15`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.15) | 2026-11-29 | **Reverts the image work** back to the 1.1.8 behaviour: the integration had become unstable since the camera support started. |
 | [`1.1.14`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.14) | 2026-11-29 | The image count is configurable (service field `count`, default 10) and the jpg feedback is gone: the panel answers with a rejection code instead of the pictures. |
 | [`1.1.12`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.12) | 2026-11-29 | Re-enables the **jpg feedback** (`Send.IMAGE_FB`) the panel waits for after acknowledging an image request: the exchange used to stop at the `AD` and no picture ever arrived. |
 | [`1.1.11`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.11) | 2026-11-29 | A **Capture Image** button on each camera PIR device, so the picture can be requested without the service and the entity id. |

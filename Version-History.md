@@ -7,6 +7,29 @@ This fork is versioned independently from the upstream project. The version that
 - Canonical change history: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
 - All releases: [Releases](https://github.com/ShaneGooseman/visonic/releases)
 
+## `1.1.15` — 2026-11-29
+
+Release: [`v1.1.15`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.15)
+
+**Reverts the whole image effort (1.1.9 to 1.1.14).** The integration had become unstable since the camera work started,
+so it is removed entirely and the 1.1.8 behaviour is restored.
+
+### Removed
+- The `button` platform and the "Capture Image" button (1.1.11).
+- The `count` field of the image service and the 11 → 10 default change (1.1.13/1.1.14).
+- `Send.IMAGE_FB` and the feedback after the `AD` (1.1.12).
+- The `getJPG` result reporting and the guard-clause rewrite (1.1.10).
+- The `F4` block diagnostics (1.1.9).
+
+### State
+- The integration code is **identical to 1.1.8**: `git diff v1.1.8 -- custom_components/visonic/` shows only the two version strings.
+- The `mdi:cctv` icon stays: it came in 1.1.8 and is not part of this work.
+- Quality gate re-baselined: `F541` and `F841` return, the ones the `getJPG` rewrite had removed.
+
+### Notes
+- **No diagnosis of the instability:** it was not reproduced and no log was available. Candidates, in order: the persistent notifications on every refusal (1.1.10), setting up a new platform per camera sensor on each connection (1.1.11) and the unsolicited `AB` frame after every `AD` (1.1.12).
+- **Image support is parked.** The panel answered `ad 0d 0b 00 …` (a rejection code) for both 10 and 11 images, so the exchange never completed. What was learned stays in the 1.1.10–1.1.14 notes.
+
 ## `1.1.14` — 2026-11-29
 
 Release: [`v1.1.14`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.14)
