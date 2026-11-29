@@ -7,6 +7,37 @@ Este fork se versiona de forma independiente del proyecto original. La versión 
 - Historial canónico de cambios: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
 - Todas las releases: [Releases](https://github.com/ShaneGooseman/visonic/releases)
 
+## `1.1.12` — 2026-11-29
+
+Release: [`v1.1.12`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.12)
+
+Reactiva el paso que el panel espera para enviar las imágenes.
+
+### Diagnóstico (de un log real)
+La petición salía y el panel contestaba, pero el intercambio se quedaba a medias:
+
+```
+[getJPG] requesting 11 image(s) from zone 3
+… 5 segundos después …
+Received JPG Mgmt   raw data ad 0d 0b
+[handle_msgtypeAD]  data 0d 0b 00 00 00 00 00 00 00 00 43
+(ninguna trama F4 en 6.412 líneas)
+```
+
+`_handle_msgtypeAD` solo registraba los datos, el bloque que envía `Send.IMAGE_FB` estaba comentado y **el comando faltaba de `pmSendMsg`** desde el upstream 0.12.0.0, así que la llamada habría dado `KeyError`.
+
+### Corregido
+- `Send.IMAGE_FB` definido de nuevo (`AB 0E 00 17 1E 00 00 03 01 05 00 43`).
+- `_handle_msgtypeAD` lo envía una vez por petición pendiente, en `POWERLINK` o `POWERLINK_BRIDGED`; la guarda no depende de los bytes del payload.
+- `getJPG` marca la petición como pendiente.
+
+### Añadido
+- `tests/test_image_feedback.py` (5 pruebas).
+
+### Notas
+- Hipótesis con evidencia: el paso estaba desactivado en el upstream y nadie lo ha probado contra un panel desde entonces. Si el panel ignora el `AB`, no se rompe nada.
+- Snapshots dorados re-baselinizados: solo una línea de registro nueva.
+
 ## `1.1.11` — 2026-11-29
 
 Release: [`v1.1.11`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.11)

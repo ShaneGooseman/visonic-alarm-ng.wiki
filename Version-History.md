@@ -7,6 +7,37 @@ This fork is versioned independently from the upstream project. The version that
 - Canonical change history: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
 - All releases: [Releases](https://github.com/ShaneGooseman/visonic/releases)
 
+## `1.1.12` — 2026-11-29
+
+Release: [`v1.1.12`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.12)
+
+Re-enables the step the panel waits for before streaming the pictures.
+
+### Diagnosis (from a real debug log)
+The request went out and the panel answered, but the exchange stopped halfway:
+
+```
+[getJPG] requesting 11 image(s) from zone 3
+… 5 seconds later …
+Received JPG Mgmt   raw data ad 0d 0b
+[handle_msgtypeAD]  data 0d 0b 00 00 00 00 00 00 00 00 43
+(no F4 frame in 6,412 log lines)
+```
+
+`_handle_msgtypeAD` only logged the data, the block sending `Send.IMAGE_FB` was commented out and **the command itself was missing from `pmSendMsg`** since upstream 0.12.0.0, so the call would have raised `KeyError`.
+
+### Fixed
+- `Send.IMAGE_FB` defined again (`AB 0E 00 17 1E 00 00 03 01 05 00 43`).
+- `_handle_msgtypeAD` sends it once per pending request, in `POWERLINK` or `POWERLINK_BRIDGED`; the guard does not depend on the payload bytes.
+- `getJPG` sets the pending flag.
+
+### Added
+- `tests/test_image_feedback.py` (5 tests).
+
+### Notes
+- Evidence-based hypothesis: the step had been disabled upstream and nobody has tried it against a panel since. If the panel ignores the `AB`, nothing breaks.
+- Golden snapshots re-baselined: one new log line only.
+
 ## `1.1.11` — 2026-11-29
 
 Release: [`v1.1.11`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.11)
