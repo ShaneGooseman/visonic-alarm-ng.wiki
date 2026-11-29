@@ -7,6 +7,19 @@ Este fork se versiona de forma independiente del proyecto original. La versión 
 - Historial canónico de cambios: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
 - Todas las releases: [Releases](https://github.com/ShaneGooseman/visonic/releases)
 
+## `1.1.10` — 2026-11-29
+
+Release: [`v1.1.10`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.10)
+
+El servicio de imagen bajo demanda ya informa de lo que ocurre; antes podía fallar en silencio.
+
+### Corregido
+- **`visonic.alarm_sensor_image` descartaba el resultado de la petición.** `client.getJPG` guardaba el estado del protocolo y no hacía nada con él, así que una petición rechazada parecía no hacer nada. Ahora registra el éxito (`Requested N image(s) from sensor X`) y, si se rechaza, un aviso más una notificación `image_problem` con la causa.
+- **`protocol.getJPG` devolvía un mismo estado para tres motivos distintos.** Ahora son guardas con su traza de depuración: modo descarga, modo de panel, zona que no es cámara, zona bloqueada en `image_ignore` (una transferencia anterior que nunca terminó) y transferencia en curso.
+
+### Añadido
+- `tests/test_getjpg.py` (6 pruebas): el camino correcto encola `Send.GET_IMAGE` y los cinco rechazos devuelven su propio estado.
+
 ## `1.1.9` — 2026-11-29
 
 Release: [`v1.1.9`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.9)

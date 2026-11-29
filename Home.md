@@ -2,7 +2,7 @@
 
 # Visonic Alarm Panel for Home Assistant
 
-**Current version:** [`1.1.9`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.9) — [release notes](https://github.com/ShaneGooseman/visonic/wiki/Version-History) · [Changelog](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
+**Current version:** [`1.1.10`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.10) — [release notes](https://github.com/ShaneGooseman/visonic/wiki/Version-History) · [Changelog](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
 
 A local **Custom Integration** for Home Assistant (forked from [davesmeghead/visonic](https://github.com/davesmeghead/visonic) and maintained at [ShaneGooseman/visonic](https://github.com/ShaneGooseman/visonic)).
 
@@ -37,6 +37,7 @@ This fork is versioned independently from the upstream project. The version disp
 
 | Version | Date | Highlights |
 |---|---|---|
+| [`1.1.10`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.10) | 2026-11-29 | The on-demand image service reports its result: success is logged and a refusal now names the cause instead of doing nothing. |
 | [`1.1.9`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.9) | 2026-11-29 | Diagnostics only: logs the size and leading bytes of the panel image block that does not parse as a JPEG (block 11 of each capture), so its container can be identified. |
 | [`1.1.8`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.8) | 2026-11-29 | Cosmetic fix: the camera PIR `image` entity gets its own icon (`mdi:cctv`), so the row is no longer blank before the first capture. |
 | [`1.1.7`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.7) | 2026-11-29 | Debt clean-up with no behaviour change: the dead `cleanup_stale_entities` is removed, all five mutable default arguments are gone, and `examples/` moves out of the integration directory (the prototypes are fixed too). |
