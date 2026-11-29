@@ -7,6 +7,20 @@ This fork is versioned independently from the upstream project. The version that
 - Canonical change history: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
 - All releases: [Releases](https://github.com/ShaneGooseman/visonic/releases)
 
+## `1.1.9` — 2026-11-29
+
+Release: [`v1.1.9`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.9)
+
+Diagnostics for the image block that was dropped silently. Debug logging only.
+
+### Added
+- **A trace when an `F4` block does not parse as a JPEG:** size and the first 16 bytes. The panel sends 11 blocks per capture, the first 10 are valid JPEGs and block 11 (marked as image 0) is much bigger and does not parse. Its leading bytes identify the container.
+- **A trace when a valid block is not stored:** zone missing from the sensor list, or capture over 1024×768.
+
+### Notes
+- **There is no PIL in the project:** `_get_jpeg_dimensions` is a hand written marker walker (`FF D8` + SOF before SOS). Verified against ordinary JPEGs (400×300, 1280×720 → dimensions) and against MP4/Matroska magic numbers (→ `None`).
+- **A valid JPEG over 1024×768 is still discarded** by the entity limit; raising it is a behaviour change, pending a decision.
+
 ## `1.1.8` — 2026-11-29
 
 Release: [`v1.1.8`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.8)

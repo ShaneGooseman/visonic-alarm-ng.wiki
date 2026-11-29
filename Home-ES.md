@@ -2,7 +2,7 @@
 
 # Panel de Alarma Visonic para Home Assistant
 
-**Versión actual:** [`1.1.8`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.8) — [notas de la release](https://github.com/ShaneGooseman/visonic/wiki/Version-History-ES) · [Historial de cambios](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
+**Versión actual:** [`1.1.9`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.9) — [notas de la release](https://github.com/ShaneGooseman/visonic/wiki/Version-History-ES) · [Historial de cambios](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
 
 **Integración personalizada local** para Home Assistant (bifurcada de [davesmeghead/visonic](https://github.com/davesmeghead/visonic) y mantenida en [ShaneGooseman/visonic](https://github.com/ShaneGooseman/visonic)).
 
@@ -37,6 +37,7 @@ Este fork se versiona de forma independiente del proyecto original. La versión 
 
 | Versión | Fecha | Novedades |
 |---|---|---|
+| [`1.1.9`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.9) | 2026-11-29 | Solo diagnóstico: registra el tamaño y los primeros bytes del bloque de imagen del panel que no parsea como JPEG (el 11 de cada captura), para poder identificar su contenedor. |
 | [`1.1.8`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.8) | 2026-11-29 | Corrección estética: la entidad `image` de las PIR con cámara tiene icono propio (`mdi:cctv`), así que la fila ya no sale en blanco antes de la primera captura. |
 | [`1.1.7`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.7) | 2026-11-29 | Limpieza de deuda sin cambio de comportamiento: se retira el código muerto `cleanup_stale_entities`, desaparecen los cinco argumentos mutables y `examples/` sale del directorio de la integración (con los prototipos arreglados). |
 | [`1.1.6`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.6) | 2026-11-28 | Soporte de particiones rehecho sobre el código que funciona, con la prueba de regresión que faltaba (`update_before_add` y el orden de creación quedan fijados). Comportamiento idéntico a 1.1.5 para un panel sin particiones. |

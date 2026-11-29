@@ -7,6 +7,20 @@ Este fork se versiona de forma independiente del proyecto original. La versión 
 - Historial canónico de cambios: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
 - Todas las releases: [Releases](https://github.com/ShaneGooseman/visonic/releases)
 
+## `1.1.9` — 2026-11-29
+
+Release: [`v1.1.9`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.9)
+
+Diagnóstico del bloque de imagen que se descartaba en silencio. Solo trazas de depuración.
+
+### Añadido
+- **Traza cuando un bloque `F4` no parsea como JPEG:** tamaño y primeros 16 bytes. El panel envía 11 bloques por captura; los 10 primeros son JPEG válidos y el 11 (marcado como imagen 0) es mucho más grande y no parsea. Con sus primeros bytes se identifica el contenedor.
+- **Traza cuando un bloque válido no se guarda:** zona ausente de la lista de sensores, o captura mayor de 1024×768.
+
+### Notas
+- **No hay PIL en el proyecto:** `_get_jpeg_dimensions` es un recorrido propio de marcadores (`FF D8` + SOF antes del SOS). Verificado con JPEG normales (400×300 y 1280×720 → dimensiones) y con magic numbers de MP4 y Matroska (→ `None`).
+- **Un JPEG válido mayor de 1024×768 se sigue descartando** por el límite de la entidad; elevarlo es un cambio de comportamiento, pendiente de decidir.
+
 ## `1.1.8` — 2026-11-29
 
 Release: [`v1.1.8`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.8)
