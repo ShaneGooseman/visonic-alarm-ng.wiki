@@ -7,6 +7,13 @@
 - Canonical change history: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
 - Releases: [Releases](https://github.com/ShaneGooseman/visonic-alarm-ng/releases)
 
+## `1.2.3` — 2026-12-03
+
+Release: [`v1.2.3`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.3)
+
+- **Image download progress sensor (`sensor.py`):** Adds `Image Download Progress` (`%`) with `status`, `image_id`, `total_images`, `bytes_received`, and `bytes_total` attributes when `direct_connection` is enabled.
+- **`F4` header retry fix (`protocol/visonic.py`):** Restarts same-zone transfers on retried `0x03` headers instead of banning the zone into `image_ignore`.
+
 ## `1.2.2` — 2026-12-03
 
 Release: [`v1.2.2`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.2)
