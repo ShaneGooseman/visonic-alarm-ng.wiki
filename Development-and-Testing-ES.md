@@ -1,16 +1,16 @@
-> **Idioma / Language:** [Read in English](https://github.com/ShaneGooseman/visonic/wiki/Development-and-Testing) | **Español**
+> **Idioma / Language:** [Read in English](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Development-and-Testing) | **Español**
 
 # Desarrollo y pruebas
 
 Esta página describe cómo se verifica la integración, cuáles son las líneas base de calidad y qué problemas
 conocidos siguen abiertos. Está dirigida a quien modifica el código, no al usuario final.
 
-- Historial canónico de cambios: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
+- Historial canónico de cambios: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
 
 ## Capas: qué se puede probar sin Home Assistant
 
 ```
-custom_components/visonic/
+custom_components/visonic_alarm_ng/
   __init__.py      alta/baja, servicios, migraciones          -> requiere Home Assistant
   config_flow.py   configuración, opciones, zeroconf, reconfigure -> requiere Home Assistant
   core/            cliente, transporte, coordinadores, registry    -> requiere Home Assistant
@@ -23,7 +23,7 @@ Home Assistant y sin red.**
 
 ## Verjas de calidad
 
-El análisis estático está configurado en [`pyproject.toml`](https://github.com/ShaneGooseman/visonic/blob/master/pyproject.toml).
+El análisis estático está configurado en [`pyproject.toml`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/pyproject.toml).
 Todo cambio debe pasar:
 
 ```bash
@@ -41,7 +41,7 @@ python scripts/quality_gate.py               # Ruff + Mypy contra la línea base
 | CI | workflows `Quality gates` y `Run Tests` | `hassfest` y la validación de HACS también en cada push |
 
 No se espera que Ruff y Mypy estén limpios. La verja es un **trinquete**:
-[`scripts/quality_baseline.json`](https://github.com/ShaneGooseman/visonic/blob/master/scripts/quality_baseline.json)
+[`scripts/quality_baseline.json`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/scripts/quality_baseline.json)
 registra cuántos hallazgos produce cada regla en cada fichero, y
 `python scripts/quality_gate.py` falla cuando un fichero gana hallazgos, cuando aparece un fichero nuevo con
 hallazgos, o cuando una regla que estaba limpia empieza a saltar. Las mejoras se reportan pero nunca hacen fallar la
@@ -106,7 +106,7 @@ de que el cambio preserva el comportamiento.
 ### Qué no cubre el arnés
 
 - `_handle_msgtypeA7` no se ejecuta porque hace `from .. import …`, que solo resuelve cuando el módulo se importa como
-  `custom_components.visonic.protocol.visonic` (dentro de Home Assistant). Su enrutado sí está cubierto por el snapshot de despacho.
+  `custom_components.visonic_alarm_ng.protocol.visonic` (dentro de Home Assistant). Su enrutado sí está cubierto por el snapshot de despacho.
 - Los mensajes `B0` y `F4` solo se ejercitan con contenido sintético; el decodificado profundo de EPROM e imágenes no está cubierto.
 - La capa de Home Assistant (`core/`, entidades, config flow) no está cubierta: todavía no hay tests de integración con
   `pytest-homeassistant-custom-component`.
@@ -160,8 +160,8 @@ La batería `unittest` sigue sin dependencias de terceros, así que se ejecuta e
 Se le pasa el árbol a medir, de modo que se pueden comparar dos versiones:
 
 ```bash
-python tests/bench_protocol_rx.py ../visonic_baseline/custom_components/visonic 300
-python tests/bench_protocol_rx.py custom_components/visonic 300
+python tests/bench_protocol_rx.py ../visonic_baseline/custom_components/visonic_alarm_ng 300
+python tests/bench_protocol_rx.py custom_components/visonic_alarm_ng 300
 ```
 
 Resultado de referencia del trabajo de `1.1.0` (mismo equipo, 300 iteraciones):
@@ -199,9 +199,9 @@ impacto en estabilidad o funcionalidad.
 
 | Severidad | Problema | Ubicación |
 | --- | --- | --- |
-| Alta | `reset_vars()` asigna variables del secuenciador sin `nonlocal`, así que el estado no se reinicia realmente | [`protocol/visonic.py`](https://github.com/ShaneGooseman/visonic/blob/master/custom_components/visonic/protocol/visonic.py) `reset_vars` |
-| Media | El despatcher sondea cada 10 ms mientras espera respuesta (hasta 10 s por intercambio) | [`protocol/visonic.py`](https://github.com/ShaneGooseman/visonic/blob/master/custom_components/visonic/protocol/visonic.py) `_despatcher` |
-| Media | El panel de alarma reconstruye todo su diccionario de estado (`merge` + `deepcopy`) en cada evento, con refresco forzado | [`alarm_control_panel.py`](https://github.com/ShaneGooseman/visonic/blob/master/custom_components/visonic/alarm_control_panel.py) `async_update` |
+| Alta | `reset_vars()` asigna variables del secuenciador sin `nonlocal`, así que el estado no se reinicia realmente | [`protocol/visonic.py`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/custom_components/visonic_alarm_ng/protocol/visonic.py) `reset_vars` |
+| Media | El despatcher sondea cada 10 ms mientras espera respuesta (hasta 10 s por intercambio) | [`protocol/visonic.py`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/custom_components/visonic_alarm_ng/protocol/visonic.py) `_despatcher` |
+| Media | El panel de alarma reconstruye todo su diccionario de estado (`merge` + `deepcopy`) en cada evento, con refresco forzado | [`alarm_control_panel.py`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/custom_components/visonic_alarm_ng/alarm_control_panel.py) `async_update` |
 
 Cualquier cambio que modifique **cuándo** o **qué** se envía al panel debe validarse contra un panel físico o contra
 un [`visonic_proxy`](https://github.com/ShaneGooseman/visonic_proxy) en marcha antes de publicarse. Los snapshots

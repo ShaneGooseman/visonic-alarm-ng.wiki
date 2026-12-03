@@ -1,4 +1,4 @@
-> **Language / Idioma:** [Read in English](https://github.com/ShaneGooseman/visonic/wiki/Panel-Stuff) | **Español**
+> **Language / Idioma:** [Read in English](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Panel-Stuff) | **Español**
 
 # Notas técnicas del panel Visonic
 
@@ -32,4 +32,4 @@ El Canal 2 replica el conector PC/IP (el pin 8 `Tx` está unido con 0 Ω al pin 
 
 ---
 
-*Integración y documentación originales por [@davesmeghead](https://github.com/davesmeghead/visonic). Mantenida y actualizada en este fork por [@ShaneGooseman](https://github.com/ShaneGooseman/visonic).*
+*Integración y documentación originales por [@davesmeghead](https://github.com/davesmeghead/visonic). Mantenida y actualizada en este fork por [@ShaneGooseman](https://github.com/ShaneGooseman/visonic-alarm-ng).*

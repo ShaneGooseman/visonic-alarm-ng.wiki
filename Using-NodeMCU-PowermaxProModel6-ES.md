@@ -1,4 +1,4 @@
-> **Language / Idioma:** [Read in English](https://github.com/ShaneGooseman/visonic/wiki/Using-NodeMCU-PowermaxProModel6) | **Español**
+> **Language / Idioma:** [Read in English](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Using-NodeMCU-PowermaxProModel6) | **Español**
 
 # Uso de NodeMCU (`esp-link`) con PowerMax Pro
 
@@ -37,7 +37,7 @@ Esta guía explica cómo utilizar un **NodeMCU (ESP8266)** flasheado con **`esp-
 ## Configuración de `esp-link`
 1. Conéctate al punto de acceso Wi-Fi de `esp-link` y configúralo para conectarse a tu red doméstica (asigna una IP estática o reserva DHCP en tu router).
 2. Desactiva los pines GPIO que no utilices en la página de asignación de pines.
-3. Abre **µC Console** y ajusta la velocidad a `9600` baudios (o `38400` según el firmware del panel — ver [Configuración de hardware](https://github.com/ShaneGooseman/visonic/wiki/Hardware-Setup-ES#parámetros-rs-232-y-velocidad-en-baudios)).
+3. Abre **µC Console** y ajusta la velocidad a `9600` baudios (o `38400` según el firmware del panel — ver [Configuración de hardware](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Hardware-Setup-ES#parámetros-rs-232-y-velocidad-en-baudios)).
 4. Ten en cuenta que `esp-link` expone por defecto el puente serie transparente en el **puerto TCP `23`**.
 
 ## Configuración en Home Assistant
@@ -53,4 +53,4 @@ screen /dev/ip1 9600
 
 ---
 
-*Integración y documentación originales por [@davesmeghead](https://github.com/davesmeghead/visonic). Mantenida y actualizada en este fork por [@ShaneGooseman](https://github.com/ShaneGooseman/visonic).*
+*Integración y documentación originales por [@davesmeghead](https://github.com/davesmeghead/visonic). Mantenida y actualizada en este fork por [@ShaneGooseman](https://github.com/ShaneGooseman/visonic-alarm-ng).*

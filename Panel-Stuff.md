@@ -1,4 +1,4 @@
-> **Language / Idioma:** **English** | [Leer en Español](https://github.com/ShaneGooseman/visonic/wiki/Panel-Stuff-ES)
+> **Language / Idioma:** **English** | [Leer en Español](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Panel-Stuff-ES)
 
 # Visonic Alarm Panel Stuff
 
@@ -32,4 +32,4 @@ Channel 2 mirrors the PC/IP connector (`Tx` pin 8 has 0 Ω resistance to PC/IP `
 
 ---
 
-*Original integration and documentation by [@davesmeghead](https://github.com/davesmeghead/visonic). Maintained and updated in this fork by [@ShaneGooseman](https://github.com/ShaneGooseman/visonic).*
+*Original integration and documentation by [@davesmeghead](https://github.com/davesmeghead/visonic). Maintained and updated in this fork by [@ShaneGooseman](https://github.com/ShaneGooseman/visonic-alarm-ng).*

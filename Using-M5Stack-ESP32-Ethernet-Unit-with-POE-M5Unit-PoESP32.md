@@ -1,4 +1,4 @@
-> **Language / Idioma:** **English** | [Leer en Español](https://github.com/ShaneGooseman/visonic/wiki/Using-M5Stack-ESP32-Ethernet-Unit-with-POE-M5Unit-PoESP32-ES)
+> **Language / Idioma:** **English** | [Leer en Español](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Using-M5Stack-ESP32-Ethernet-Unit-with-POE-M5Unit-PoESP32-ES)
 
 # Using M5Stack ESP32 Ethernet Unit with PoE (`M5Unit-PoESP32`)
 
@@ -19,7 +19,7 @@ This guide explains how to flash **ESPHome** onto an **M5Stack ESP32 Ethernet Un
 
 ## ESPHome Configuration Template
 Use the maintained YAML template included in this repository:
-- [`examples/esphome/visonic_esphome_poesp32_serial_bridge.yaml`](https://github.com/ShaneGooseman/visonic/blob/master/examples/esphome/visonic_esphome_poesp32_serial_bridge.yaml)
+- [`examples/esphome/visonic_esphome_poesp32_serial_bridge.yaml`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/examples/esphome/visonic_esphome_poesp32_serial_bridge.yaml)
 
 Configure `secrets.yaml` with `network_port` (e.g., `10077`), `panel_baud_rate` (`9600` or `38400`), and `device_password`.
 
@@ -43,4 +43,4 @@ Configure `secrets.yaml` with `network_port` (e.g., `10077`), `panel_baud_rate` 
 
 ---
 
-*Original integration and documentation by [@davesmeghead](https://github.com/davesmeghead/visonic). Maintained and updated in this fork by [@ShaneGooseman](https://github.com/ShaneGooseman/visonic).*
+*Original integration and documentation by [@davesmeghead](https://github.com/davesmeghead/visonic). Maintained and updated in this fork by [@ShaneGooseman](https://github.com/ShaneGooseman/visonic-alarm-ng).*

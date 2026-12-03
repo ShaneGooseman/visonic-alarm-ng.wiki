@@ -1,15 +1,15 @@
-> **Language / Idioma:** **English** | [Leer en Español](https://github.com/ShaneGooseman/visonic/wiki/Version-History-ES)
+> **Language / Idioma:** **English** | [Leer en Español](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Version-History-ES)
 
 # Version History & Releases
 
-This fork is versioned independently from the upstream project. The version that Home Assistant and Marketplace (formerly HACS) display is the one declared in [`manifest.json`](https://github.com/ShaneGooseman/visonic/blob/master/custom_components/visonic/manifest.json) (`"version"`), and every release is published as a Git tag plus a [GitHub release](https://github.com/ShaneGooseman/visonic/releases).
+This fork is versioned independently from the upstream project. The version that Home Assistant and Marketplace (formerly HACS) display is the one declared in [`manifest.json`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/custom_components/visonic_alarm_ng/manifest.json) (`"version"`), and every release is published as a Git tag plus a [GitHub release](https://github.com/ShaneGooseman/visonic-alarm-ng/releases).
 
-- Canonical change history: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
-- All releases: [Releases](https://github.com/ShaneGooseman/visonic/releases)
+- Canonical change history: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
+- All releases: [Releases](https://github.com/ShaneGooseman/visonic-alarm-ng/releases)
 
 ## `1.2.0` — 2026-12-03
 
-Release: [`v1.2.0`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.2.0)
+Release: [`v1.2.0`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.0)
 
 **Minimum Home Assistant version bumped to `2026.12.0`.** From this release onward, the integration only supports Home Assistant `2026.12.0` and newer (Python 3.14+).
 
@@ -21,7 +21,7 @@ Release: [`v1.2.0`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.2.0
 
 ## `1.1.7` — 2026-11-29
 
-Release: [`v1.1.7`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.7)
+Release: [`v1.1.7`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.7)
 
 Debt clean-up: dead code removed, mutable defaults eliminated and the prototypes moved out of the integration
 directory. **Behaviour is unchanged**: the protocol and sequencer golden snapshots are identical before and after.
@@ -44,7 +44,7 @@ directory. **Behaviour is unchanged**: the protocol and sequencer golden snapsho
 
 ## `1.1.6` — 2026-11-28
 
-Release: [`v1.1.6`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.6)
+Release: [`v1.1.6`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.6)
 
 Partition support redone on top of the code that works (`1.1.3`), with the regression test that was missing. **For a
 panel without partitions the behaviour is identical to `1.1.5` by construction:** the new code only runs when the panel
@@ -60,7 +60,7 @@ reports more than one partition in use.
 
 ## `1.1.5` — 2026-11-28
 
-Release: [`v1.1.5`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.5)
+Release: [`v1.1.5`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.5)
 
 **Withdraws `1.1.4`.** That version broke entity creation on a real installation: the alarm state disappeared and the
 zones were shown without their device name or their state. Rolling back to `1.1.3` fixed it.
@@ -82,7 +82,7 @@ shows the version strings and the send queue fix below.
 > **⚠️ Withdrawn:** this release broke entity creation on a real installation (alarm state gone, zones without their
 > device name or state). Use `1.1.3` or `1.1.5` instead. The release notes are kept for the record.
 
-Release: [`v1.1.4`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.4)
+Release: [`v1.1.4`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.4)
 
 Fix for the per-partition alarm entities, with no change to the communication timing. It only affects panels with
 several partitions, where the entities could previously be lost.
@@ -99,7 +99,7 @@ several partitions, where the entities could previously be lost.
 
 ## `1.1.3` — 2026-11-28
 
-Release: [`v1.1.3`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.3)
+Release: [`v1.1.3`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.3)
 
 Functional fixes with **no change to the timing** of the panel or proxy communication, plus the first Home Assistant
 test layer. The only observable behaviour changes are where something was broken before.
@@ -122,11 +122,11 @@ test layer. The only observable behaviour changes are where something was broken
 
 ## `1.1.2` — 2026-11-28
 
-Release: [`v1.1.2`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.2)
+Release: [`v1.1.2`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.2)
 
 Quality-infrastructure release: **no behaviour change** with respect to `1.1.1`. It records the technical debt that
 already existed so that it can only go down, and fixes one dependency that could stop the integration from loading on
-a clean installation. See [Development and testing](https://github.com/ShaneGooseman/visonic/wiki/Development-and-Testing)
+a clean installation. See [Development and testing](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Development-and-Testing)
 for how to run the gates.
 
 ### Added
@@ -143,7 +143,7 @@ for how to run the gates.
 
 ## `1.1.1` — 2026-11-28
 
-Release: [`v1.1.1`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.1)
+Release: [`v1.1.1`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.1)
 
 Version-alignment release: **no code or behaviour change** with respect to `1.1.0`. The version declared in
 `manifest.json` and `CLIENT_VERSION` matches the published tag and release again, so the version shown by Home
@@ -155,10 +155,10 @@ Assistant and HACS is the same as the release version.
 
 ## `1.1.0` — 2026-11-28
 
-Release: [`v1.1.0`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.0)
+Release: [`v1.1.0`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.0)
 
 Performance and test-infrastructure release: **no observable behaviour change** (verified byte-by-byte with the new
-golden-frame harness, see [Development and testing](https://github.com/ShaneGooseman/visonic/wiki/Development-and-Testing)).
+golden-frame harness, see [Development and testing](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Development-and-Testing)).
 
 ### Added
 - **Golden-frame regression harness (`tests/test_protocol_golden.py`) + snapshots (`tests/golden/`):** runs the real protocol layer without Home Assistant and locks the exact bytes written to the panel/proxy, the dispatch route of all 27 message types with their log text, the emitted events and the decoded state, in both `POWERLINK` and `POWERLINK_BRIDGED` modes.
@@ -179,7 +179,7 @@ Reference measurement: **×3.35** receive throughput at `WARNING` level and **×
 
 ## `1.0.1` — 2026-11-28
 
-Release: [`v1.0.1`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.0.1)
+Release: [`v1.0.1`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.0.1)
 
 ### Added
 - **UI field descriptions (`data_description`):** explanatory helper text beneath every config and options field in English and Spanish (including how instant arming affects the entry delay countdown).
@@ -193,7 +193,7 @@ Release: [`v1.0.1`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.0.1
 
 First versioned release of the fork, based on `0.12.6.0` by [davesmeghead/visonic](https://github.com/davesmeghead/visonic). The version leaves the four-part numbering inherited from upstream (`0.12.6.0`) and moves to three-part SemVer (`1.0.0`); `PLUGIN_VERSION` keeps tracking the panel protocol version, not the integration version.
 
-Release: [`v1.0.0`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.0.0)
+Release: [`v1.0.0`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.0.0)
 
 ### Added
 - **Layered architecture:** modules split into `core/` (client, transport, event coordinator, registry and schema) and `protocol/` (protocol, enums, EPROM and helpers).
@@ -223,4 +223,4 @@ Install `1.0.0` from HACS as usual. Entity names follow the `0.12.6.0` upstream 
 
 ---
 
-*Original integration and documentation by [@davesmeghead](https://github.com/davesmeghead/visonic). Maintained and updated in this fork by [@ShaneGooseman](https://github.com/ShaneGooseman/visonic).*
+*Original integration and documentation by [@davesmeghead](https://github.com/davesmeghead/visonic). Maintained and updated in this fork by [@ShaneGooseman](https://github.com/ShaneGooseman/visonic-alarm-ng).*

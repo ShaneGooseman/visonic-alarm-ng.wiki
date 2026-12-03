@@ -1,12 +1,12 @@
-> **Idioma / Language:** **English** | [Leer en Español](https://github.com/ShaneGooseman/visonic/wiki/Home-ES)
+> **Idioma / Language:** **English** | [Leer en Español](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Home-ES)
 
 # Visonic Alarm Panel for Home Assistant
 
-**Current version:** [`1.2.0`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.2.0) — [release notes](https://github.com/ShaneGooseman/visonic/wiki/Version-History) · [Changelog](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
+**Current version:** [`1.2.0`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.0) — [release notes](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Version-History) · [Changelog](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
 
 > **Minimum Home Assistant version:** Starting from `1.2.0`, this integration **only supports Home Assistant `2026.12.0` and newer** (Python 3.14+). Older Home Assistant versions are no longer supported.
 
-A local **Custom Integration** for Home Assistant (forked from [davesmeghead/visonic](https://github.com/davesmeghead/visonic) and maintained at [ShaneGooseman/visonic](https://github.com/ShaneGooseman/visonic)).
+A local **Custom Integration** for Home Assistant (forked from [davesmeghead/visonic](https://github.com/davesmeghead/visonic) and maintained at [ShaneGooseman/visonic-alarm-ng](https://github.com/ShaneGooseman/visonic-alarm-ng)).
 
 ## Introduction
 
@@ -21,7 +21,7 @@ There are 4 local connection methods:
 4. **Proxy Ethernet (`visonic_proxy` + PowerLink 3.1):** Use your existing PowerLink 3.1 hardware module together with [`ShaneGooseman/visonic_proxy`](https://github.com/ShaneGooseman/visonic_proxy) (a fork of [`msp1974/visonic_proxy`](https://github.com/msp1974/visonic_proxy)) so both the Visonic PowerManage mobile app and Home Assistant can operate simultaneously (in socket mode on port `5002` or WebSocket mode on port `8082`). This integration is specifically designed to work with `ShaneGooseman/visonic_proxy`, although it also works with the original `msp1974/visonic_proxy`. This fork includes **Zeroconf auto-discovery** (`_visonic._tcp.local.`), **reconnection entity rebinding**, and **Powerlink (Bridged) keepalive optimization** (suppressing redundant `AB 03` keepalives in bridge mode to avoid channel contention with the mobile app).
 
 ## What's Updated in This Fork
-- **Layered architecture:** Core runtime under `custom_components/visonic/core/` (`client.py`, `transport.py`, `event_coordinator.py`, `event_log.py`, `registry.py`, `schema.py`) and protocol layer under `custom_components/visonic/protocol/` (`visonic.py`, `helper.py`, `eprom.py`, `const.py`, `enums.py`).
+- **Layered architecture:** Core runtime under `custom_components/visonic_alarm_ng/core/` (`client.py`, `transport.py`, `event_coordinator.py`, `event_log.py`, `registry.py`, `schema.py`) and protocol layer under `custom_components/visonic_alarm_ng/protocol/` (`visonic.py`, `helper.py`, `eprom.py`, `const.py`, `enums.py`).
 - **Native Home Assistant entities (`has_entity_name = True`, `manufacturer = "Visonic"`):**
   - Each zone exposes dedicated diagnostic binary sensors (**Tamper** and **Battery**, `EntityCategory.DIAGNOSTIC`).
   - Supported PowerMaster zones expose native measurement sensors (**Temperature** in °C and **Illuminance** in lx).
@@ -31,35 +31,35 @@ There are 4 local connection methods:
   - Event log XML/CSV exports are restricted strictly inside Home Assistant's `/config` directory (path traversal blocked, UTF-8 encoding).
   - Sensitive EPROM fields (`duress`, `pagerPIN`, `accountNo`, `centralStation`, `pagerNr`) are excluded from attributes and redacted in diagnostics.
 - **Zero `Pillow` dependency:** Camera PIR JPEG dimensions are parsed in pure Python (only `serialx` is required).
-- **Local brand icons & Spanish UI:** Light/dark brand assets in `custom_components/visonic/brand/` and full Spanish translation (`translations/es.json`).
+- **Local brand icons & Spanish UI:** Light/dark brand assets in `custom_components/visonic_alarm_ng/brand/` and full Spanish translation (`translations/es.json`).
 
 ## Releases
 
-This fork is versioned independently from the upstream project. The version displayed by Home Assistant and Marketplace (formerly HACS) is the one declared in `custom_components/visonic/manifest.json`.
+This fork is versioned independently from the upstream project. The version displayed by Home Assistant and Marketplace (formerly HACS) is the one declared in `custom_components/visonic_alarm_ng/manifest.json`.
 
 | Version | Date | Highlights |
 |---|---|---|
-| [`1.2.0`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.2.0) | 2026-12-03 | **Home Assistant `2026.12.0+` compatibility** (drops support for older HA versions): removes `UNDEFINED`/`UndefinedType` import from `homeassistant.helpers.entity`, migrates `VisonicAlarm` `device_info` to `DeviceInfo(...)`, sets `hacs.json` minimum to `2026.12.0`, and replaces legacy CI HA matrix with the dedicated `tests/ha_2026_12` suite. |
-| [`1.1.7`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.7) | 2026-11-29 | Debt clean-up with no behaviour change: the dead `cleanup_stale_entities` is removed, all five mutable default arguments are gone, and `examples/` moves out of the integration directory (the prototypes are fixed too). |
-| [`1.1.6`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.6) | 2026-11-28 | Per-partition support redone on top of the code that works, with the regression test that was missing (`update_before_add` and the creation order are pinned). Identical behaviour to 1.1.5 for a panel without partitions. |
-| [`1.1.5`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.5) | 2026-11-28 | **Withdraws 1.1.4.** Restores the 1.1.3 entity creation code and keeps only the send queue fix (a lost bridge probe, `setPanelBaud` reporting success early). |
-| [`1.1.4`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.4) | 2026-11-28 | Per-partition alarm entities: tracked, created idempotently and independently of the dispatcher order, so a panel with several partitions no longer loses them. No timing change. |
-| [`1.1.3`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.3) | 2026-11-28 | Functional fixes with no timing change: the zone-info service and command events publish real entity IDs, the config entry lifecycle reports permanent problems with an explicit reason, `A3`/`A6` frames with an invalid sequence are rejected instead of dropping the packet, the image entity becomes unavailable with the panel, and `aioesphomeapi` is now optional. Adds the first Home Assistant test layer. |
-| [`1.1.2`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.2) | 2026-11-28 | Quality infrastructure: pinned Ruff/Mypy configuration, a ratchet gate that stops the documented technical debt from growing, a CI workflow and a manifest dependency guard. No behaviour change; declares the missing `aioesphomeapi` requirement. |
-| [`1.1.1`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.1) | 2026-11-28 | Version alignment: the declared version matches the published tag and release. No code or behaviour change with respect to `1.1.0`. |
-| [`1.1.0`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.0) | 2026-11-28 | Performance and test infrastructure: ×3.35 faster receive path with no behaviour change, golden-frame regression harness with protocol snapshots, receive-path benchmark, and a new bilingual wiki page (Development and Testing). |
-| [`1.0.1`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.0.1) | 2026-11-28 | Allows editing integration options at any time (`OptionsFlow` merges `data` and `options`), adds explanatory UI field descriptions (`data_description` in EN/ES), unit tests and updated documentation. |
-| [`1.0.0`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.0.0) | 2026-11-27 | First versioned release: layered `core/` + `protocol/` architecture, native diagnostic/measurement entities, in-place reconfigure, ES/FR/IT/NL translations, brand assets and bilingual wiki. Versioning moves from the upstream four-part lineage (`0.12.6.0`) to three-part SemVer. |
+| [`1.2.0`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.0) | 2026-12-03 | **Home Assistant `2026.12.0+` compatibility** (drops support for older HA versions): removes `UNDEFINED`/`UndefinedType` import from `homeassistant.helpers.entity`, migrates `VisonicAlarm` `device_info` to `DeviceInfo(...)`, sets `hacs.json` minimum to `2026.12.0`, and replaces legacy CI HA matrix with the dedicated `tests/ha_2026_12` suite. |
+| [`1.1.7`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.7) | 2026-11-29 | Debt clean-up with no behaviour change: the dead `cleanup_stale_entities` is removed, all five mutable default arguments are gone, and `examples/` moves out of the integration directory (the prototypes are fixed too). |
+| [`1.1.6`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.6) | 2026-11-28 | Per-partition support redone on top of the code that works, with the regression test that was missing (`update_before_add` and the creation order are pinned). Identical behaviour to 1.1.5 for a panel without partitions. |
+| [`1.1.5`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.5) | 2026-11-28 | **Withdraws 1.1.4.** Restores the 1.1.3 entity creation code and keeps only the send queue fix (a lost bridge probe, `setPanelBaud` reporting success early). |
+| [`1.1.4`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.4) | 2026-11-28 | Per-partition alarm entities: tracked, created idempotently and independently of the dispatcher order, so a panel with several partitions no longer loses them. No timing change. |
+| [`1.1.3`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.3) | 2026-11-28 | Functional fixes with no timing change: the zone-info service and command events publish real entity IDs, the config entry lifecycle reports permanent problems with an explicit reason, `A3`/`A6` frames with an invalid sequence are rejected instead of dropping the packet, the image entity becomes unavailable with the panel, and `aioesphomeapi` is now optional. Adds the first Home Assistant test layer. |
+| [`1.1.2`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.2) | 2026-11-28 | Quality infrastructure: pinned Ruff/Mypy configuration, a ratchet gate that stops the documented technical debt from growing, a CI workflow and a manifest dependency guard. No behaviour change; declares the missing `aioesphomeapi` requirement. |
+| [`1.1.1`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.1) | 2026-11-28 | Version alignment: the declared version matches the published tag and release. No code or behaviour change with respect to `1.1.0`. |
+| [`1.1.0`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.1.0) | 2026-11-28 | Performance and test infrastructure: ×3.35 faster receive path with no behaviour change, golden-frame regression harness with protocol snapshots, receive-path benchmark, and a new bilingual wiki page (Development and Testing). |
+| [`1.0.1`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.0.1) | 2026-11-28 | Allows editing integration options at any time (`OptionsFlow` merges `data` and `options`), adds explanatory UI field descriptions (`data_description` in EN/ES), unit tests and updated documentation. |
+| [`1.0.0`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.0.0) | 2026-11-27 | First versioned release: layered `core/` + `protocol/` architecture, native diagnostic/measurement entities, in-place reconfigure, ES/FR/IT/NL translations, brand assets and bilingual wiki. Versioning moves from the upstream four-part lineage (`0.12.6.0`) to three-part SemVer. |
 
-- Full history: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
-- Detailed release notes: [Version History & Releases](https://github.com/ShaneGooseman/visonic/wiki/Version-History)
+- Full history: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
+- Detailed release notes: [Version History & Releases](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Version-History)
 
 ## Contents
 - [What the Frontend Looks Like](#what-my-frontend-looks-like)
-- [Releases & Changelog](https://github.com/ShaneGooseman/visonic/wiki/Version-History)
+- [Releases & Changelog](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Version-History)
 - [Supported Visonic Panels](#supported-visonic-panels)
 - [Supported Panel Functionality](#supported-panel-functionality)
-- [Hardware Setup](https://github.com/ShaneGooseman/visonic/wiki/Hardware-Setup)
+- [Hardware Setup](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Hardware-Setup)
 - [Installing the Software in to HA](#installing-the-software-in-to-ha)
 - [The Different Emulation Modes](#the-different-emulation-modes)
 - [Achieving PowerLink Mode by Manually Enrolling](#achieving-powerlink-emulation-mode-by-manually-enrolling)
@@ -76,7 +76,7 @@ This fork is versioned independently from the upstream project. The version disp
 - [Troubleshooting](#troubleshooting)
 - [Panel Interaction Protocol](#panel-interactions)
 - [Logger Settings](#logger-settings)
-- [Visonic Panel Stuff](https://github.com/ShaneGooseman/visonic/wiki/Panel-Stuff)
+- [Visonic Panel Stuff](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Panel-Stuff)
 
 ---
 
@@ -144,14 +144,14 @@ Multiple Visonic panels are supported simultaneously. Each configured panel acts
 
 # Installing the Software in to HA
 
-For hardware wiring and bridges, see [Hardware Setup](https://github.com/ShaneGooseman/visonic/wiki/Hardware-Setup).
+For hardware wiring and bridges, see [Hardware Setup](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Hardware-Setup).
 
 1. **Via Marketplace (formerly HACS) (recommended):**
    - Open **Settings → Marketplace** (or HACS) → Integrations → menu (`⋮`) → **Custom repositories**.
-   - Add `https://github.com/ShaneGooseman/visonic` with category **Integration**.
+   - Add `https://github.com/ShaneGooseman/visonic-alarm-ng` with category **Integration**.
    - Install **Visonic Intruder Alarm** and restart Home Assistant.
 2. **Manual installation:**
-   - Download the repository ZIP from [ShaneGooseman/visonic](https://github.com/ShaneGooseman/visonic) and copy `custom_components/visonic` into your Home Assistant `/config/custom_components/visonic` folder.
+   - Download the repository ZIP from [ShaneGooseman/visonic-alarm-ng](https://github.com/ShaneGooseman/visonic-alarm-ng) and copy `custom_components/visonic_alarm_ng` into your Home Assistant `/config/custom_components/visonic_alarm_ng` folder.
    - Restart Home Assistant.
 
 ---
@@ -350,9 +350,9 @@ To enable debug logs in `configuration.yaml`:
 logger:
   default: error
   logs:
-    custom_components.visonic: debug
+    custom_components.visonic_alarm_ng: debug
 ```
 
 ---
 
-*Original integration and documentation by [@davesmeghead](https://github.com/davesmeghead/visonic). Maintained and updated in this fork by [@ShaneGooseman](https://github.com/ShaneGooseman/visonic).*
+*Original integration and documentation by [@davesmeghead](https://github.com/davesmeghead/visonic). Maintained and updated in this fork by [@ShaneGooseman](https://github.com/ShaneGooseman/visonic-alarm-ng).*

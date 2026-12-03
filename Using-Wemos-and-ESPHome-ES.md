@@ -1,4 +1,4 @@
-> **Language / Idioma:** [Read in English](https://github.com/ShaneGooseman/visonic/wiki/Using-Wemos-and-ESPHome) | **Español**
+> **Language / Idioma:** [Read in English](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Using-Wemos-and-ESPHome) | **Español**
 
 # Uso de Wemos D1 R2 y ESPHome (con disparo opcional de sirena)
 
@@ -7,15 +7,15 @@ Esta guía explica cómo usar una placa **Wemos D1 R2** (ESP8266) con **ESPHome*
 > **Aviso:** Modificar el hardware de la alarma es bajo tu propia responsabilidad y puede anular la garantía de Visonic. Nunca alimentes el Wemos por USB y por el conector de 12 V simultáneamente.
 
 ## Hardware necesario
-- Panel Visonic PowerMax/PowerMaster compatible ([Paneles compatibles](https://github.com/ShaneGooseman/visonic/wiki/Home-ES#paneles-visonic-compatibles))
+- Panel Visonic PowerMax/PowerMaster compatible ([Paneles compatibles](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Home-ES#paneles-visonic-compatibles))
 - Wemos D1 R2 (ESP8266 con Wi-Fi, UART y entrada de alimentación 9–14 V CC)
 - Cable de alimentación jack 5.5 mm × 2.1 mm y cables puente
 - *Opcional (disparo de sirena):* Módulo relé 5 V CC (simple o doble) + 2 o 4 resistencias de 2.2 kΩ
 
 ## Plantilla YAML de ESPHome
 En lugar de archivos ZIP externos, la plantilla actualizada se mantiene directamente en este repositorio:
-- [`examples/esphome/visonic_esphome_wemos_d1_r2_siren.yaml`](https://github.com/ShaneGooseman/visonic/blob/master/examples/esphome/visonic_esphome_wemos_d1_r2_siren.yaml)
-- *(Para placas ESP32 más modernas, consulta [`visonic_esphome_esp32_serial_bridge.yaml`](https://github.com/ShaneGooseman/visonic/blob/master/examples/esphome/visonic_esphome_esp32_serial_bridge.yaml).)*
+- [`examples/esphome/visonic_esphome_wemos_d1_r2_siren.yaml`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/examples/esphome/visonic_esphome_wemos_d1_r2_siren.yaml)
+- *(Para placas ESP32 más modernas, consulta [`visonic_esphome_esp32_serial_bridge.yaml`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/examples/esphome/visonic_esphome_esp32_serial_bridge.yaml).)*
 
 Configura tu `secrets.yaml` de ESPHome con tu Wi-Fi, IP estática, puerto TCP (ej. `10077`), velocidad en baudios del panel (`9600` o `38400`) y contraseña API/OTA.
 
@@ -42,4 +42,4 @@ La plantilla expone 4 interruptores de relé (`D6`/`D7` activos en bajo, `D2`/`D
 
 ---
 
-*Integración y documentación originales por [@davesmeghead](https://github.com/davesmeghead/visonic). Mantenida y actualizada en este fork por [@ShaneGooseman](https://github.com/ShaneGooseman/visonic).*
+*Integración y documentación originales por [@davesmeghead](https://github.com/davesmeghead/visonic). Mantenida y actualizada en este fork por [@ShaneGooseman](https://github.com/ShaneGooseman/visonic-alarm-ng).*

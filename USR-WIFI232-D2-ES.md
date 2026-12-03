@@ -1,4 +1,4 @@
-> **Language / Idioma:** [Read in English](https://github.com/ShaneGooseman/visonic/wiki/USR-WIFI232-D2) | **Español**
+> **Language / Idioma:** [Read in English](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/USR-WIFI232-D2) | **Español**
 
 # Uso de USR-WIFI232-D2 / USR-TCP232-T2 / E / E2
 
@@ -31,12 +31,12 @@ Conéctate a la red Wi-Fi del módulo y abre `http://10.10.100.254`.
 1. Configura el módulo como **TCP Server** en modo **STA (Station)** con **Transparent Transmission Mode** activado.
 2. Desactiva cualquier opción especial de tramas, paquetes *heartbeat*, RFC2217 o inserción de caracteres especiales.
 3. Ajusta el puerto serie RS-232 TTL:
-   - **Baudios:** `9600` o `38400` según el firmware del panel (ver [Configuración de hardware](https://github.com/ShaneGooseman/visonic/wiki/Hardware-Setup-ES#parámetros-rs-232-y-velocidad-en-baudios))
+   - **Baudios:** `9600` o `38400` según el firmware del panel (ver [Configuración de hardware](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Hardware-Setup-ES#parámetros-rs-232-y-velocidad-en-baudios))
    - **Bits de datos:** `8`, **Paridad:** `None`, **Bits de parada:** `1`
 4. Asigna una dirección IP fija en tu red local (o reserva DHCP) y elige un puerto TCP **> 1024**.
 5. En el `USR-WIFI232-D2`, configura el SSID y contraseña de tu red Wi-Fi doméstica.
-6. Guarda y reinicia el módulo, realiza opcionalmente la [prueba de bucle (Loopback)](https://github.com/ShaneGooseman/visonic/wiki/Home-ES#solucion-de-problemas) y añade la integración **Visonic Intruder Alarm** en Home Assistant seleccionando **Ethernet** con la IP y el puerto TCP del módulo.
+6. Guarda y reinicia el módulo, realiza opcionalmente la [prueba de bucle (Loopback)](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Home-ES#solucion-de-problemas) y añade la integración **Visonic Intruder Alarm** en Home Assistant seleccionando **Ethernet** con la IP y el puerto TCP del módulo.
 
 ---
 
-*Integración y documentación originales por [@davesmeghead](https://github.com/davesmeghead/visonic). Mantenida y actualizada en este fork por [@ShaneGooseman](https://github.com/ShaneGooseman/visonic).*
+*Integración y documentación originales por [@davesmeghead](https://github.com/davesmeghead/visonic). Mantenida y actualizada en este fork por [@ShaneGooseman](https://github.com/ShaneGooseman/visonic-alarm-ng).*

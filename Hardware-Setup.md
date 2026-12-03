@@ -1,16 +1,16 @@
-> **Language / Idioma:** **English** | [Leer en Español](https://github.com/ShaneGooseman/visonic/wiki/Hardware-Setup-ES)
+> **Language / Idioma:** **English** | [Leer en Español](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Hardware-Setup-ES)
 
 # Hardware Setup
 
 You can connect to your Visonic Alarm Panel using **RS-232**, **USB**, or **Ethernet** (Wired or Wi-Fi).
 
 ### Hardware Setup Guides
-- [USR-WIFI232-D2, USR-TCP232-T2, USR-TCP232-E or USR-TCP232-E2](https://github.com/ShaneGooseman/visonic/wiki/USR-WIFI232-D2)
-- [NodeMCU with PowerMax Pro (`esp-link`)](https://github.com/ShaneGooseman/visonic/wiki/Using-NodeMCU-PowermaxProModel6)
-- [Wemos D1 R2 and ESPHome (including Siren Triggering)](https://github.com/ShaneGooseman/visonic/wiki/Using-Wemos-and-ESPHome)
-- [M5Stack ESP32 Ethernet Unit with PoE (`M5Unit-PoESP32`) and ESPHome](https://github.com/ShaneGooseman/visonic/wiki/Using-M5Stack-ESP32-Ethernet-Unit-with-POE-M5Unit-PoESP32)
+- [USR-WIFI232-D2, USR-TCP232-T2, USR-TCP232-E or USR-TCP232-E2](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/USR-WIFI232-D2)
+- [NodeMCU with PowerMax Pro (`esp-link`)](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Using-NodeMCU-PowermaxProModel6)
+- [Wemos D1 R2 and ESPHome (including Siren Triggering)](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Using-Wemos-and-ESPHome)
+- [M5Stack ESP32 Ethernet Unit with PoE (`M5Unit-PoESP32`) and ESPHome](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Using-M5Stack-ESP32-Ethernet-Unit-with-POE-M5Unit-PoESP32)
 
-> **ESPHome Templates:** Ready-to-use ESPHome YAML templates for ESP32, M5Stack PoESP32, and Wemos D1 R2 are maintained directly in [`examples/esphome/`](https://github.com/ShaneGooseman/visonic/tree/master/examples/esphome).
+> **ESPHome Templates:** Ready-to-use ESPHome YAML templates for ESP32, M5Stack PoESP32, and Wemos D1 R2 are maintained directly in [`examples/esphome/`](https://github.com/ShaneGooseman/visonic-alarm-ng/tree/master/examples/esphome).
 
 ## Internal Panel Connector
 PowerMax/PowerMaster alarm panels provide an internal 10-pin connector labelled Control, PC/IP, or RS232, which uses TTL logic levels.
@@ -25,7 +25,7 @@ Older PowerMax+ panels may have a 14-pin connector instead:
 
 _Image credit: luccie_007 from Athom forum_
 
-Many panels also include a 20-pin **Dual RS-232** connector; see [Panel Stuff](https://github.com/ShaneGooseman/visonic/wiki/Panel-Stuff) for pinout notes.
+Many panels also include a 20-pin **Dual RS-232** connector; see [Panel Stuff](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Panel-Stuff) for pinout notes.
 
 ## Do I need a PowerLink 2/3/3.1 Module?
 - **No** for standalone local use: this integration emulates PowerLink directly.
@@ -70,4 +70,4 @@ Always use **8 data bits, No parity, 1 stop bit (8N1)** with flow control (CTS/R
 
 ---
 
-*Original integration and documentation by [@davesmeghead](https://github.com/davesmeghead/visonic). Maintained and updated in this fork by [@ShaneGooseman](https://github.com/ShaneGooseman/visonic).*
+*Original integration and documentation by [@davesmeghead](https://github.com/davesmeghead/visonic). Maintained and updated in this fork by [@ShaneGooseman](https://github.com/ShaneGooseman/visonic-alarm-ng).*
