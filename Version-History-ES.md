@@ -7,6 +7,13 @@
 - Historial canónico de cambios: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
 - Releases: [Releases](https://github.com/ShaneGooseman/visonic-alarm-ng/releases)
 
+## `1.2.1` — 2026-12-03
+
+Release: [`v1.2.1`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.1)
+
+- **Conexión directa con la alarma (sin proxy):** añadida la opción `direct_connection` en configuración/opciones (`parameters10`, desactivada por defecto) para conexiones directas RS-232/USB o adaptadores transparentes sin `visonic_proxy`.
+- **Botón de descarga de imágenes bajo demanda (`button.py`):** cuando `direct_connection` está activo, se crea una entidad botón `Download Image` en cada sensor Camera PIR para solicitar imágenes bajo demanda.
+
 ## `1.2.0` — 2026-12-03
 
 Release: [`v1.2.0`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.0)

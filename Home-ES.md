@@ -2,7 +2,7 @@
 
 # Panel de Alarma Visonic para Home Assistant
 
-**Versión actual:** [`1.2.0`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.0) — [notas de la release](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Version-History-ES) · [Historial de cambios](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
+**Versión actual:** [`1.2.1`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.1) — [notas de la release](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Version-History-ES) · [Historial de cambios](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
 
 > **Versión mínima de Home Assistant:** A partir de `1.2.0`, esta integración **solo es compatible con Home Assistant `2026.12.0` o superior** (Python 3.14+). Las versiones anteriores de Home Assistant dejan de estar soportadas.
 
@@ -39,6 +39,7 @@ Este fork se versiona de forma independiente del proyecto original. La versión 
 
 | Versión | Fecha | Novedades |
 |---|---|---|
+| [`1.2.1`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.1) | 2026-12-03 | Añade la opción **Conexión directa con la alarma (sin proxy)** (`direct_connection`) y un botón **`Download Image`** (`button.py`) bajo demanda en sensores Camera PIR cuando está activa. |
 | [`1.2.0`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.0) | 2026-12-03 | **Primera release de Visonic Alarm NG (`visonic_alarm_ng`)** que consolida todas las mejoras desde el fork de `davesmeghead/visonic` (`0.12.6.0`): **compatibilidad con HA `2026.12.0+`** (`DeviceInfo(...)`, mínimo `2026.12.0` en `hacs.json`), dominio y marca independientes, **arquitectura por capas `core/` + `protocol/`**, entidades nativas por zona (`Tamper`, `Batería`, `Temperatura`, `Iluminancia`), `reconfigure` en caliente y `OptionsFlow`, interoperabilidad con `visonic_proxy` (PowerLink 3.1), **recepción ×3,35 más rápida**, seguridad endurecida en logs y batería completa de pruebas/CI. |
 
 - Historial completo: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
