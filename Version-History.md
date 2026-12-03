@@ -15,6 +15,60 @@ Release: [`v1.2.12`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/
 - **45 s `F4` inactivity timeout (`protocol/visonic.py`):** Clears stale `"downloading"` states after 45 s without `0x03`/`0x05` packets, preventing `90%` stalls and unlocking all **Download Image** buttons.
 - **Balanced quality gate (`protocol/visonic.py`):** Accepts frames at `>= 85%` completeness or `2` attempts.
 
+## `1.2.11` — 2026-12-03
+
+Release: [`v1.2.11`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.11)
+
+- **Minimum quality gate before ack/save (`protocol/helper.py`, `protocol/visonic.py`):** Defers saving and `0d f4 07 00` acknowledgement until `>= 95%` of declared bytes are assembled or 3 attempts complete, so retries fill missing blocks for higher-quality JPEGs and GIF/MP4 clips.
+- **Global *Download Image* button lock (`button.py`, `core/client.py`, `protocol/visonic.py`):** Disables the download button across all camera entities while any image download is active.
+
+## `1.2.10` — 2026-12-03
+
+Release: [`v1.2.10`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.10)
+
+- **Burst media saving with location tuple (`core/client.py`, `core/camera_media.py`):** Fixed `'tuple' object has no attribute 'strip'` by extracting `getZoneLocation()[0]` and added `_saved_camera_frames` deduplication so progress updates do not rewrite identical frames.
+
+## `1.2.9` — 2026-12-03
+
+Release: [`v1.2.9`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.9)
+
+- **Full Camera PIR burst & video/GIF saving (`core/camera_media.py`, `core/client.py`):** Saves every frame (`img_01.jpg`..`img_10.jpg`) under `<media>/visonic/zone_<id>_<location>/<timestamp>/` and automatically builds `animation.gif` (Pillow) and `video.mp4` (when `ffmpeg` is available) for *Media → Local Media*.
+- **100% burst completion (`protocol/visonic.py`):** Marks download progress as `complete` (`100%`) when `lastimage == True` or `total_images != 255` and `image_id >= total_images`, preventing the sensor from stalling at `96%`.
+
+## `1.2.8` — 2026-12-03
+
+Release: [`v1.2.8`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.8)
+
+- **Clean `F4` image-advance flow (`protocol/visonic.py`):** Removed the redundant `0d f4 10 00` queued after `0d f4 07 00` on image completion so it no longer collides with the next photo header.
+- **Stalled `F4` transfer timeout (`protocol/visonic.py`):** Re-enabled `terminateIfExceededTimeout(10)` to clear stalled transfers after 10 s without `0x05` packets while preserving partial chunks for retry.
+- **Global `getJPG` concurrency & cooldown guard (`protocol/visonic.py`):** Rejects new requests while any camera download is active or within 10 s of the previous request.
+
+## `1.2.7` — 2026-12-03
+
+Release: [`v1.2.7`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.7)
+
+- **CRC-16-CCITT checksum in `F4` commands (`protocol/visonic.py`):** Replaced the hardcoded `fnoseA`/`fnoseB` bytes in `0d f4 07 00` and `0d f4 10 00` commands with computed little-endian CRC-16-CCITT (`0x1021`, `init=0`) via `_build_f4_command`.
+
+## `1.2.6` — 2026-12-03
+
+Release: [`v1.2.6`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.6)
+
+- **Automatic JPEG `DHT` header repair (`protocol/helper.py`):** Detects a standard `FF C4 01 A2` Huffman table truncated by 192 bytes before `FF C0` and reinserts the missing standard block so the JPEG decodes and passes `_get_jpeg_dimensions`.
+- **Cross-retry chunk merging (`protocol/helper.py`):** Preserves and aligns received chunks across retries for the same `(unique_id, image_id, size)`, including attempts that time out without a short trailing packet.
+
+## `1.2.5` — 2026-12-03
+
+Release: [`v1.2.5`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.5)
+
+- **Detailed `F4 0x05` packet logging & `terminateImage` diagnostics (`protocol/visonic.py`, `protocol/helper.py`):** Logs `len`, `seq`, `datalen`, full raw hex bytes, SOF parse failures, and `FF D8` / `FF D9` markers at debug level.
+- **Dynamic `CLIENT_VERSION` (`core/client.py`):** Reads `CLIENT_VERSION` dynamically from `manifest.json` so logs always match the installed version.
+
+## `1.2.4` — 2026-12-03
+
+Release: [`v1.2.4`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.4)
+
+- **`F4` short-packet diagnostics & early completion (`protocol/helper.py`):** Logs head/tail hex bytes and `FF D8` / `FF D9` markers on `< 192`-byte packets and marks valid JPEGs complete immediately without stalling in a retry loop.
+
 ## `1.2.3` — 2026-12-03
 
 Release: [`v1.2.3`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.3)

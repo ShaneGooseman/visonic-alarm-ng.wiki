@@ -39,6 +39,15 @@ This fork is versioned independently from the upstream project. The version disp
 
 | Version | Date | Highlights |
 |---|---|---|
+| [`1.2.12`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.12) | 2026-12-04 | Automatic **`38400` bps switch for USR-TCP232** (`Sync Baudrate / RF2217 Similar`), **45 s `F4` inactivity timeout** (prevents `90%` stalls and unlocks **Download Image**), and balanced `>= 85%` / 2-attempt quality gate. |
+| [`1.2.11`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.11) | 2026-12-03 | Minimum quality gate before `0d f4 07 00` ack/save and global **Download Image** button lock while any download is active. |
+| [`1.2.10`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.10) | 2026-12-03 | Fixes tuple handling in `getZoneLocation()` when saving burst media and deduplicates identical frames (`_saved_camera_frames`). |
+| [`1.2.9`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.9) | 2026-12-03 | Saves full Camera PIR bursts (`img_01.jpg`..`img_10.jpg`, `animation.gif`, `video.mp4`) to Home Assistant **Media** and marks `100%` completion on the final frame. |
+| [`1.2.8`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.8) | 2026-12-03 | Clean `F4` image-advance flow, 10 s `F4` chunk timeout with partial retry preservation, and 10 s global `getJPG` cooldown. |
+| [`1.2.7`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.7) | 2026-12-03 | Computes real CRC-16-CCITT checksums (`0x1021`, `init=0`) in `F4` commands (`0d f4 07 00` / `0d f4 10 00`). |
+| [`1.2.6`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.6) | 2026-12-03 | Automatic truncated JPEG `DHT` header repair and cross-retry chunk merging. |
+| [`1.2.5`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.5) | 2026-12-03 | Detailed `F4 0x05` / `terminateImage` debug diagnostics and dynamic `CLIENT_VERSION` from `manifest.json`. |
+| [`1.2.4`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.4) | 2026-12-03 | Early completion for `< 192`-byte packets that close a valid JPEG (`FF D8 ... FF D9`). |
 | [`1.2.3`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.3) | 2026-12-03 | Adds **`Image Download Progress` (`%`)** sensor for Camera PIRs when `direct_connection` is enabled, and fixes `F4` header retries so zones are not banned into `image_ignore`. |
 | [`1.2.2`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.2) | 2026-12-03 | Keeps `Download Image` unavailable until panel startup completes, and clears `image_ignore` on manual `getJPG` requests. |
 | [`1.2.1`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.1) | 2026-12-03 | Adds **Direct panel connection (no proxy)** (`direct_connection`) option and an on-demand **`Download Image`** button (`button.py`) for Camera PIR sensors when enabled. |
