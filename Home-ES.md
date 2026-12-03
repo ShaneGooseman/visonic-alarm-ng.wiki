@@ -136,6 +136,19 @@ Se admiten múltiples paneles Visonic de forma simultánea. Cada panel configura
 
 > **Nota sobre nombres de entidades:** Todas las plataformas usan `has_entity_name = True`, por lo que Home Assistant compone el nombre a partir del dispositivo y la función de la entidad (por ejemplo `Z01 Tamper`, `Z01 Battery`, `Z01 Temperature`).
 
+## Ráfagas de Cámaras PIR y Medios (`direct_connection`)
+Cuando **Conexión directa con la alarma (sin proxy)** (`direct_connection`) está activa en paneles PowerMaster con detectores Camera PIR (como Next CAM PG2):
+- Cada cámara muestra el botón **Download Image** (`button`) y el sensor **Image Download Progress** (`0–100 %`) junto a la entidad **Image**. Mientras haya una descarga en curso, **Download Image** queda deshabilitado en todas las cámaras para evitar solapamientos.
+- Cada ráfaga descargada (`img_01.jpg`..`img_10.jpg`) se guarda en `<media>/visonic/zone_<id>_<ubicacion>/<YYYYMMDD_HHMMSS>/` junto con `animation.gif` y `video.mp4` (si `ffmpeg` está disponible), accesibles en Home Assistant desde **Medios → Local Media → visonic**.
+
+| Dispositivo Camera PIR y botón de descarga | Biblioteca de Medios: carpetas por zona |
+| :---: | :---: |
+| ![Dispositivo Camera PIR en Home Assistant](images/ha_camera_pir_device.jpg) | ![Carpetas visonic por zona en Medios](images/ha_media_visonic_zones.jpg) |
+
+| Capturas ordenadas por fecha/hora | Archivos de la ráfaga (`animation.gif`, `img_01.jpg`..`img_10.jpg`, `video.mp4`) |
+| :---: | :---: |
+| ![Carpetas con fecha y hora de cada captura](images/ha_media_zone_timestamps.jpg) | ![Archivos de la ráfaga dentro de la carpeta](images/ha_media_burst_files.jpg) |
+
 ---
 
 <a name="instalacion-en-home-assistant"></a>

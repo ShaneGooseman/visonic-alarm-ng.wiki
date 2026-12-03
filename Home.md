@@ -133,6 +133,19 @@ Multiple Visonic panels are supported simultaneously. Each configured panel acts
 
 > **Entity naming note:** Because all platforms use `has_entity_name = True`, Home Assistant builds entity names from the device name plus the entity function (for example `Z01 Tamper`, `Z01 Battery`, `Z01 Temperature`).
 
+## Camera PIR Bursts & Media (`direct_connection`)
+When **Direct connection to the alarm (no proxy)** (`direct_connection`) is enabled on PowerMaster panels with Camera PIR detectors (such as Next CAM PG2):
+- Each camera device exposes a **Download Image** button (`button`) and an **Image Download Progress** sensor (`0–100%`) alongside the **Image** entity. While any download is in progress, **Download Image** is disabled across all camera entities to prevent overlapping transfers.
+- Each downloaded burst (`img_01.jpg`..`img_10.jpg`) is saved under `<media>/visonic/zone_<id>_<location>/<YYYYMMDD_HHMMSS>/` together with an animated `animation.gif` and `video.mp4` (when `ffmpeg` is available), browsable in Home Assistant under **Media → Local Media → visonic**.
+
+| Camera PIR Device & Download Button | Media Library: Zone Folders |
+| :---: | :---: |
+| ![Camera PIR device in Home Assistant](images/ha_camera_pir_device.jpg) | ![Visonic media folders by zone](images/ha_media_visonic_zones.jpg) |
+
+| Capture Timestamps per Zone | Burst Files (`animation.gif`, `img_01.jpg`..`img_10.jpg`, `video.mp4`) |
+| :---: | :---: |
+| ![Capture timestamp folders](images/ha_media_zone_timestamps.jpg) | ![Burst files inside capture folder](images/ha_media_burst_files.jpg) |
+
 ---
 
 # Installing the Software in to HA

@@ -7,6 +7,14 @@
 - Historial canónico de cambios: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
 - Releases: [Releases](https://github.com/ShaneGooseman/visonic-alarm-ng/releases)
 
+## `1.2.12` — 2026-12-04
+
+Release: [`v1.2.12`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.12)
+
+- **Cambio automático a `38400` bps para USR-TCP232 (`core/transport.py`, `core/client.py`):** envía la trama USR *Similar RFC2217 / Sync Baudrate* (`55 AA 55 00 96 00 03 99`) tras `PM_SETBAUD(38400)` cuando `direct_connection` está activo sobre Ethernet sin entidad `select` de ESPHome.
+- **Timeout de inactividad `F4` de 45 s (`protocol/visonic.py`):** cierra estados `"downloading"` residuales tras 45 s sin paquetes `0x03`/`0x05`, evitando bloqueos al `90 %` y liberando todos los botones **Download Image**.
+- **Umbral de calidad equilibrado (`protocol/visonic.py`):** acepta fotogramas con `>= 85 %` o `2` intentos.
+
 ## `1.2.3` — 2026-12-03
 
 Release: [`v1.2.3`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.3)
