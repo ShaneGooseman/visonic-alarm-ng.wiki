@@ -2,19 +2,32 @@
 
 # Versiones e historial
 
-Este fork se versiona de forma independiente del proyecto original. La versión que muestran Home Assistant y Marketplace (antes HACS) es la declarada en [`manifest.json`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/custom_components/visonic_alarm_ng/manifest.json) (`"version"`), y cada release se publica como tag de Git más una [release de GitHub](https://github.com/ShaneGooseman/visonic-alarm-ng/releases).
+**Visonic Alarm NG** (`visonic_alarm_ng`) parte de un fork de [davesmeghead/visonic](https://github.com/davesmeghead/visonic) (`0.12.6.0`) y se versiona de forma independiente con SemVer. La versión que muestran Home Assistant y Marketplace (antes HACS) es la declarada en [`manifest.json`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/custom_components/visonic_alarm_ng/manifest.json).
 
 - Historial canónico de cambios: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
-- Todas las releases: [Releases](https://github.com/ShaneGooseman/visonic-alarm-ng/releases)
+- Releases: [Releases](https://github.com/ShaneGooseman/visonic-alarm-ng/releases)
 
 ## `1.2.0` — 2026-12-03
 
 Release: [`v1.2.0`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.0)
 
-**Versión mínima de Home Assistant fijada en `2026.12.0`.** A partir de esta release la integración solo es compatible con Home Assistant `2026.12.0` o superior (Python 3.14+).
+Primera release de **Visonic Alarm NG**, que consolida todas las mejoras de arquitectura, rendimiento, seguridad y pruebas realizadas desde el fork de `davesmeghead/visonic` (`0.12.6.0`), junto con la compatibilidad exclusiva para Home Assistant `2026.12.0+`.
 
-### Cambiado / Compatibilidad
-- **`core/client.py`:** Eliminado el import de `UNDEFINED` y `UndefinedType` desde `homeassistant.helpers.entity` (retirado en HA 2026.12.0); `suggested_area` se pasa a `device_registry.async_get_or_create` únicamente cuando tiene valor.
-- **`alarm_control_panel.py`:** `self._attr_device_info` pasa a construirse con `DeviceInfo(...)` en lugar de un `dict` plano, alineado con el modelo `dataclass` de `DeviceInfo` en HA 2026.11/2026.12.
-- **`hacs.json` y CI:** Versión mínima fijada en `2026.12.0` y `.github/workflows/ha-tests.yaml` actualizado para ejecutar `tests/ha_2026_12` directamente contra `homeassistant==2026.12.0` (Python 3.14).
-- **Documentación:** Eliminada la copia local `docs/wiki/`; la documentación se mantiene directamente en la Wiki de GitHub.
+### Compatibilidad con Home Assistant `2026.12.0+` y marca propia
+- **Dominio e identidad propios:** dominio renombrado a `visonic_alarm_ng` (`custom_components/visonic_alarm_ng/`) con iconos y logos dedicados (`brand/`), títulos actualizados en 5 idiomas (`EN`, `ES`, `FR`, `IT`, `NL`) y wiki bilingüe.
+- **Compatibilidad HA `2026.12.0+`:** versión mínima fijada en `2026.12.0` (`hacs.json`, Python 3.14+); eliminado el import de `UNDEFINED`/`UndefinedType` en `core/client.py`, migrado `device_info` de `VisonicAlarm` a `DeviceInfo(...)` y alineado `getMyString()` con `getDevicePrefix()` para asociar todas las entidades a su dispositivo sin duplicados.
+
+### Arquitectura y funcionalidades (desde `0.12.6.0`)
+- **Arquitectura por capas:** código separado en `core/` (cliente, transporte, coordinador de eventos, registro y esquema) y `protocol/` (protocolo, enums, EPROM y helpers). Los prototipos de línea de comandos pasan a `examples/` en la raíz para no distribuirse en HACS.
+- **Entidades nativas por zona:** sensores binarios de diagnóstico (`Tamper`, `Batería`) y sensores de medición (`Temperatura` °C e `Iluminancia` lx) en detectores PowerMaster compatibles.
+- **Configuración y reconfiguración:** flujo `reconfigure` en caliente (Ethernet/USB sin eliminar la integración), `OptionsFlow` corrigiendo el uso combinado de `data` y `options`, y descripciones (`data_description`) en ES/EN.
+- **Interoperabilidad con `visonic_proxy` (PowerLink 3.1):** soporte optimizado para `ShaneGooseman/visonic_proxy` (socket `5002` / WebSocket `8082`) y omisión de `Send.ALIVE` en modo bridge.
+
+### Rendimiento y fiabilidad
+- **Camino de recepción ×3,35 más rápido** (`51 → 171 flujos/s` en `WARNING`, `39 → 92` en `DEBUG`): eliminadas funciones anidadas por byte, tabla de despacho `pmDecodeMessage` constante, logging perezoso, `strlog` con `collections.deque(maxlen=1000)` y limpieza de imports en el arranque.
+- **APIs modernas y asincronía completa:** E/S totalmente asíncrona, `Entity`/`Device` Registry, `has_entity_name`, `ConfigEntryError` / `ConfigEntryNotReady`, reconexión con backoff exponencial y re-vinculación de entidades, entidades de alarma por partición idempotentes con `update_before_add=True` y encolado síncrono (`_add_message_to_send_queue`).
+- **Correcciones de protocolo y entidades:** resolución real de `entity_id` en `alarm_panel_zoneinfo` y eventos (respetando renombrados), guardas frente a tramas `A3`/`A6` truncadas o con secuencia `0`, estado `available` en la entidad de imagen, importación defensiva de `aioesphomeapi`, retirada del código muerto `cleanup_stale_entities` y eliminación de argumentos por defecto mutables.
+
+### Seguridad, pruebas y CI
+- **Seguridad:** validación estricta de rutas en `core/event_log.py` (rechaza escrituras fuera del directorio de configuración de HA) y ofuscación de PIN/DownloadCode en `VisonicListEntry.__str__`.
+- **Pruebas y CI:** arneses de tramas doradas del protocolo y secuenciador, pruebas unitarias y de capa HA (`tests/ha/`, `tests/ha_2026_12/`), guarda de dependencias del manifiesto, control de calidad con Ruff y Mypy (`scripts/quality_gate.py`) y workflows de GitHub Actions para HACS, `hassfest`, quality gates y tests.

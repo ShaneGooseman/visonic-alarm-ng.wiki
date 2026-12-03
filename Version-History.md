@@ -2,19 +2,32 @@
 
 # Version History & Releases
 
-This fork is versioned independently from the upstream project. The version that Home Assistant and Marketplace (formerly HACS) display is the one declared in [`manifest.json`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/custom_components/visonic_alarm_ng/manifest.json) (`"version"`), and every release is published as a Git tag plus a [GitHub release](https://github.com/ShaneGooseman/visonic-alarm-ng/releases).
+**Visonic Alarm NG** (`visonic_alarm_ng`) is forked from [davesmeghead/visonic](https://github.com/davesmeghead/visonic) (`0.12.6.0`) and versioned independently using SemVer. The version displayed by Home Assistant and Marketplace (formerly HACS) is declared in [`manifest.json`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/custom_components/visonic_alarm_ng/manifest.json).
 
 - Canonical change history: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
-- All releases: [Releases](https://github.com/ShaneGooseman/visonic-alarm-ng/releases)
+- Releases: [Releases](https://github.com/ShaneGooseman/visonic-alarm-ng/releases)
 
 ## `1.2.0` — 2026-12-03
 
 Release: [`v1.2.0`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.0)
 
-**Minimum Home Assistant version bumped to `2026.12.0`.** From this release onward, the integration only supports Home Assistant `2026.12.0` and newer (Python 3.14+).
+Initial release of **Visonic Alarm NG**, consolidating all architectural, performance, security, and testing improvements developed since the fork from `davesmeghead/visonic` (`0.12.6.0`), together with Home Assistant `2026.12.0+` compatibility.
 
-### Changed / Compatibility
-- **`core/client.py`:** Removed the `UNDEFINED` and `UndefinedType` import from `homeassistant.helpers.entity` (removed in HA 2026.12.0); `suggested_area` is now passed to `device_registry.async_get_or_create` only when set.
-- **`alarm_control_panel.py`:** `self._attr_device_info` now uses `DeviceInfo(...)` instead of a plain `dict`, matching the `DeviceInfo` dataclass model in HA 2026.11/2026.12.
-- **`hacs.json` & CI:** Minimum HA version set to `2026.12.0` and `.github/workflows/ha-tests.yaml` updated to run `tests/ha_2026_12` directly against `homeassistant==2026.12.0` (Python 3.14).
-- **Documentation:** Removed the local `docs/wiki/` mirror; documentation is maintained directly in the GitHub Wiki.
+### Home Assistant `2026.12.0+` & Independent Branding
+- **Independent domain & brand:** Domain renamed to `visonic_alarm_ng` (`custom_components/visonic_alarm_ng/`) with dedicated icons/logos (`brand/`), updated UI titles across 5 languages (`EN`, `ES`, `FR`, `IT`, `NL`), and a bilingual wiki.
+- **HA `2026.12.0+` compatibility:** Minimum HA version set to `2026.12.0` (`hacs.json`, Python 3.14+); removed `UNDEFINED`/`UndefinedType` imports in `core/client.py`, migrated `VisonicAlarm` `device_info` to `DeviceInfo(...)`, and aligned `getMyString()` with `getDevicePrefix()` so zone entities attach cleanly without duplicate devices.
+
+### Architecture & Features (since `0.12.6.0`)
+- **Layered architecture:** Split into `core/` (client, transport, event coordinator, registry, schema) and `protocol/` (protocol, enums, EPROM, helpers). Command-line prototypes moved to root `examples/` so they are not shipped via HACS.
+- **Native zone entities:** Added diagnostic binary sensors (`Tamper`, `Battery`) and measurement sensors (`Temperature` °C, `Illuminance` lx) on supported PowerMaster detectors.
+- **Config & Reconfigure:** Added in-place `reconfigure` flow (Ethernet/USB without removing the integration), fixed `OptionsFlow` by merging `data` and `options`, and added `data_description` UI help text in EN/ES.
+- **`visonic_proxy` (PowerLink 3.1) interoperability:** Tailored support for `ShaneGooseman/visonic_proxy` (socket `5002` / WebSocket `8082`) and skipped `Send.ALIVE` in bridge mode.
+
+### Performance & Reliability
+- **×3.35 faster receive path** (`51 → 171 streams/s` at `WARNING`, `39 → 92` at `DEBUG`): removed per-byte nested functions, moved `_handle_msgtype` dispatch table to `pmDecodeMessage`, enabled lazy logging, switched `strlog` to `collections.deque(maxlen=1000)`, and removed unused startup imports.
+- **Modern async & lifecycle:** Full async I/O, `Entity`/`Device` Registry, `has_entity_name`, `ConfigEntryError` / `ConfigEntryNotReady`, exponential-backoff reconnection with entity rebinding, idempotent per-partition alarm entities with `update_before_add=True`, and synchronous send-queue insertion.
+- **Protocol & entity fixes:** Real `entity_id` resolution in `alarm_panel_zoneinfo` and command events (preserving user renames), guards against truncated or zero-sequence `A3`/`A6` frames, `available` state on image entity, defensive `aioesphomeapi` import, removal of unsafe `cleanup_stale_entities` dead code, and removal of mutable default arguments.
+
+### Security, Testing & CI
+- **Security:** Hardened event log path handling (`core/event_log.py` refuses writes outside the HA config directory) and PIN/DownloadCode obfuscation in `VisonicListEntry.__str__`.
+- **Testing & CI:** Protocol and sequencer golden-frame harnesses, unit tests, HA layer tests (`tests/ha/`, `tests/ha_2026_12/`), manifest dependency guard, pinned Ruff/Mypy ratchet (`scripts/quality_gate.py`), and GitHub Actions for HACS, `hassfest`, quality gates, and tests.
