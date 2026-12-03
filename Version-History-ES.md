@@ -2,7 +2,7 @@
 
 # Versiones e historial
 
-Este fork se versiona de forma independiente del proyecto original. La versión que muestran Home Assistant y HACS es la declarada en [`manifest.json`](https://github.com/ShaneGooseman/visonic/blob/master/custom_components/visonic/manifest.json) (`"version"`), y cada release se publica como tag de Git más una [release de GitHub](https://github.com/ShaneGooseman/visonic/releases).
+Este fork se versiona de forma independiente del proyecto original. La versión que muestran Home Assistant y Marketplace (antes HACS) es la declarada en [`manifest.json`](https://github.com/ShaneGooseman/visonic/blob/master/custom_components/visonic/manifest.json) (`"version"`), y cada release se publica como tag de Git más una [release de GitHub](https://github.com/ShaneGooseman/visonic/releases).
 
 - Historial canónico de cambios: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
 - Todas las releases: [Releases](https://github.com/ShaneGooseman/visonic/releases)

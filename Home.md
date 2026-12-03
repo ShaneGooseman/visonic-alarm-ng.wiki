@@ -35,7 +35,7 @@ There are 4 local connection methods:
 
 ## Releases
 
-This fork is versioned independently from the upstream project. The version displayed by Home Assistant and HACS is the one declared in `custom_components/visonic/manifest.json`.
+This fork is versioned independently from the upstream project. The version displayed by Home Assistant and Marketplace (formerly HACS) is the one declared in `custom_components/visonic/manifest.json`.
 
 | Version | Date | Highlights |
 |---|---|---|
@@ -146,8 +146,8 @@ Multiple Visonic panels are supported simultaneously. Each configured panel acts
 
 For hardware wiring and bridges, see [Hardware Setup](https://github.com/ShaneGooseman/visonic/wiki/Hardware-Setup).
 
-1. **Via HACS (recommended):**
-   - Open HACS → Integrations → menu (`⋮`) → **Custom repositories**.
+1. **Via Marketplace (formerly HACS) (recommended):**
+   - Open **Settings → Marketplace** (or HACS) → Integrations → menu (`⋮`) → **Custom repositories**.
    - Add `https://github.com/ShaneGooseman/visonic` with category **Integration**.
    - Install **Visonic Intruder Alarm** and restart Home Assistant.
 2. **Manual installation:**
