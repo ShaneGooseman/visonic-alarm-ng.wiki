@@ -6,7 +6,6 @@ This page describes how the integration is verified, what the current quality ba
 issues are still open. It is aimed at anyone changing the code, not at end users.
 
 - Canonical change history: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
-- Local mirror of the wiki: [`docs/wiki/`](https://github.com/ShaneGooseman/visonic/tree/master/docs/wiki)
 
 ## Layering: what can be tested without Home Assistant
 
@@ -35,7 +34,7 @@ python scripts/quality_gate.py               # Ruff + Mypy against the recorded 
 | Gate | Baseline | Notes |
 | --- | --- | --- |
 | `unittest` | **55 tests, all passing** | 32 functional + 6 golden-frame + 4 manifest dependency + 7 entity resolution + 6 decoder guards |
-| `Home Assistant tests` | **12 tests on two versions** | matrix `2026.5.1` / `2026.10.4`, plus an import smoke test on `2026.11.3` |
+| `Home Assistant tests` | **7 tests on HA 2026.12.0** | `tests/ha_2026_12/` with `pytest` + `homeassistant==2026.12.0` (Python 3.14) |
 | `ruff` (`E9`, `F`, `B`, `I`) | 257 findings | Whole repository; rule set pinned in `pyproject.toml`, `examples/` excluded |
 | `mypy` | 366 errors in 13 files | `protocol/visonic.py` and `core/client.py` dominate |
 | Zero-tolerance tier | **0 findings** | `E9`, `F63`, `F7`, `F82`, `F821`: syntax errors and undefined names |
@@ -144,21 +143,13 @@ Two environment notes worth knowing before trying to run this locally:
 
 ### Which Home Assistant versions are covered
 
-`homeassistant` in `hacs.json` is the *minimum* (`2026.5.1`), inherited from the fork. It was never verified until this
-test layer existed; now each end of the range is exercised on every push:
+Starting from `1.2.0`, `homeassistant` in `hacs.json` is **`2026.12.0`**. Earlier Home Assistant versions are no longer supported, and CI exercises `2026.12.0` directly via `tests/ha_2026_12`:
 
 | Job | Home Assistant | What it proves |
 | --- | --- | --- |
-| `HA 2026.5.1` | declared minimum | the full test layer passes on the oldest supported version |
-| `HA 2026.10.4` | newest harness available | the full test layer passes on a current release |
-| `Import on HA 2026.11.3` | newest Home Assistant | the integration and **every platform module** import cleanly |
+| `HA 2026.12.0 (2026.12+ suite)` | `2026.12.0` (declared minimum) | the integration and every platform import cleanly, metadata/versions match, and 2026.12+ API contracts (`DeviceInfo` dataclass, no `entity.UNDEFINED`) pass |
 
-The last one exists because `pytest-homeassistant-custom-component` is published shortly *after* each Home Assistant
-release: at the time of writing the newest harness pins `2026.10.4`, while the version this integration is actually
-run against is `2026.11.3`. A missing or renamed Home Assistant API is the most likely breakage and it shows up at
-import time, so importing the integration and all of its platforms against that exact version already catches it
-(that is how the missing `SerialPortSelector` was found). When the harness catches up, the matrix entry can simply be
-bumped.
+This suite uses `pytest` and `homeassistant==2026.12.0` directly rather than waiting on `pytest-homeassistant-custom-component` to publish builds for the latest Home Assistant release. The legacy `tests/ha/` suite remains in the repository for environments where a matching `pytest-homeassistant-custom-component` build (`>= 2026.12.0`) is available.
 
 The `unittest` suite stays free of third-party dependencies, so it keeps running on every Python 3.13 setup.
 

@@ -6,7 +6,6 @@ Esta página describe cómo se verifica la integración, cuáles son las líneas
 conocidos siguen abiertos. Está dirigida a quien modifica el código, no al usuario final.
 
 - Historial canónico de cambios: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
-- Copia local de la wiki: [`docs/wiki/`](https://github.com/ShaneGooseman/visonic/tree/master/docs/wiki)
 
 ## Capas: qué se puede probar sin Home Assistant
 
@@ -35,7 +34,7 @@ python scripts/quality_gate.py               # Ruff + Mypy contra la línea base
 | Verja | Línea base | Notas |
 | --- | --- | --- |
 | `unittest` | **55 tests, todos en verde** | 32 funcionales + 6 de tramas doradas + 4 de dependencias del manifiesto + 7 de resolución de entidades + 6 de guardas del decodificador |
-| `Home Assistant tests` | **12 tests en dos versiones** | matriz `2026.5.1` / `2026.10.4`, más un smoke test de importación en `2026.11.3` |
+| `Home Assistant tests` | **7 tests en HA 2026.12.0** | `tests/ha_2026_12/` con `pytest` + `homeassistant==2026.12.0` (Python 3.14) |
 | `ruff` (`E9`, `F`, `B`, `I`) | 257 hallazgos | Repositorio completo; conjunto de reglas fijado en `pyproject.toml`, `examples/` excluido |
 | `mypy` | 366 errores en 13 ficheros | Dominan `protocol/visonic.py` y `core/client.py` |
 | Tier de tolerancia cero | **0 hallazgos** | `E9`, `F63`, `F7`, `F82`, `F821`: errores de sintaxis y nombres indefinidos |
@@ -145,21 +144,13 @@ Dos notas de entorno que conviene conocer antes de intentar ejecutarlas en local
 
 ### Qué versiones de Home Assistant están cubiertas
 
-`homeassistant` en `hacs.json` es el *mínimo* (`2026.5.1`), heredado del fork. Nunca se había verificado hasta que
-existe esta capa de pruebas; ahora cada extremo del rango se ejercita en cada push:
+A partir de `1.2.0`, `homeassistant` en `hacs.json` es **`2026.12.0`**. Las versiones anteriores de Home Assistant dejan de estar soportadas y CI ejercita `2026.12.0` directamente mediante `tests/ha_2026_12`:
 
 | Job | Home Assistant | Qué demuestra |
 | --- | --- | --- |
-| `HA 2026.5.1` | mínimo declarado | toda la batería pasa en la versión soportada más antigua |
-| `HA 2026.10.4` | arnés más reciente disponible | toda la batería pasa en una release actual |
-| `Import on HA 2026.11.3` | Home Assistant más reciente | la integración y **todos los módulos de plataforma** importan sin errores |
+| `HA 2026.12.0 (2026.12+ suite)` | `2026.12.0` (mínimo declarado) | la integración y todas las plataformas importan sin errores, los metadatos/versiones coinciden y se cumplen los contratos de API de 2026.12+ (`DeviceInfo` dataclass, sin `entity.UNDEFINED`) |
 
-El último existe porque `pytest-homeassistant-custom-component` se publica poco *después* de cada release de Home
-Assistant: en el momento de escribir esto el arnés más nuevo fija `2026.10.4`, mientras que la versión con la que se
-ejecuta realmente esta integración es `2026.11.3`. Una API de Home Assistant eliminada o renombrada es la rotura más
-probable y aparece al importar, así que importar la integración y todas sus plataformas contra esa versión exacta ya
-la detecta (así se encontró el `SerialPortSelector` que faltaba). Cuando el arnés se ponga al día, basta con subir la
-entrada de la matriz.
+Esta batería usa `pytest` y `homeassistant==2026.12.0` directamente, sin esperar a que `pytest-homeassistant-custom-component` publique builds para la última release de Home Assistant. La batería heredada `tests/ha/` permanece en el repositorio para entornos donde exista un build compatible de `pytest-homeassistant-custom-component` (`>= 2026.12.0`).
 
 La batería `unittest` sigue sin dependencias de terceros, así que se ejecuta en cualquier entorno con Python 3.13.
 

@@ -2,7 +2,9 @@
 
 # Panel de Alarma Visonic para Home Assistant
 
-**Versión actual:** [`1.1.15`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.15) — [notas de la release](https://github.com/ShaneGooseman/visonic/wiki/Version-History-ES) · [Historial de cambios](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
+**Versión actual:** [`1.2.0`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.2.0) — [notas de la release](https://github.com/ShaneGooseman/visonic/wiki/Version-History-ES) · [Historial de cambios](https://github.com/ShaneGooseman/visonic/blob/master/CHANGELOG.md)
+
+> **Versión mínima de Home Assistant:** A partir de `1.2.0`, esta integración **solo es compatible con Home Assistant `2026.12.0` o superior** (Python 3.14+). Las versiones anteriores de Home Assistant dejan de estar soportadas.
 
 **Integración personalizada local** para Home Assistant (bifurcada de [davesmeghead/visonic](https://github.com/davesmeghead/visonic) y mantenida en [ShaneGooseman/visonic](https://github.com/ShaneGooseman/visonic)).
 
@@ -37,6 +39,7 @@ Este fork se versiona de forma independiente del proyecto original. La versión 
 
 | Versión | Fecha | Novedades |
 |---|---|---|
+| [`1.2.0`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.2.0) | 2026-12-03 | **Compatibilidad con Home Assistant `2026.12.0+`** (deja de soportar versiones anteriores): elimina el import de `UNDEFINED`/`UndefinedType` de `homeassistant.helpers.entity`, migra `device_info` de `VisonicAlarm` a `DeviceInfo(...)`, fija el mínimo de `hacs.json` en `2026.12.0` y sustituye la matriz antigua de CI por la batería exclusiva `tests/ha_2026_12`. |
 | [`1.1.15`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.15) | 2026-11-29 | **Revierte el trabajo de imágenes** al comportamiento de 1.1.8: la integración se había vuelto inestable desde que empezó el soporte de cámaras. |
 | [`1.1.14`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.14) | 2026-11-29 | El número de imágenes es configurable (campo `count` del servicio, por defecto 10) y desaparece el jpg feedback: el panel responde con un código de rechazo en lugar de con las fotos. |
 | [`1.1.12`](https://github.com/ShaneGooseman/visonic/releases/tag/v1.1.12) | 2026-11-29 | Reactiva el **jpg feedback** (`Send.IMAGE_FB`) que el panel espera tras acusar recibo de la petición de imagen: el intercambio se quedaba en el `AD` y no llegaba ninguna foto. |
