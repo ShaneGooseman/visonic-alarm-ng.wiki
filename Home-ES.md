@@ -39,7 +39,7 @@ Este fork se versiona de forma independiente del proyecto original. La versión 
 
 | Versión | Fecha | Novedades |
 |---|---|---|
-| [`1.2.0`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.0) | 2026-12-03 | **Compatibilidad con Home Assistant `2026.12.0+`** (deja de soportar versiones anteriores): elimina el import de `UNDEFINED`/`UndefinedType` de `homeassistant.helpers.entity`, migra `device_info` de `VisonicAlarm` a `DeviceInfo(...)`, fija el mínimo de `hacs.json` en `2026.12.0` y sustituye la matriz antigua de CI por la batería exclusiva `tests/ha_2026_12`. |
+| [`1.2.0`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.0) | 2026-12-03 | **Primera release de Visonic Alarm NG (`visonic_alarm_ng`)** que consolida todas las mejoras desde el fork de `davesmeghead/visonic` (`0.12.6.0`): **compatibilidad con HA `2026.12.0+`** (`DeviceInfo(...)`, mínimo `2026.12.0` en `hacs.json`), dominio y marca independientes, **arquitectura por capas `core/` + `protocol/`**, entidades nativas por zona (`Tamper`, `Batería`, `Temperatura`, `Iluminancia`), `reconfigure` en caliente y `OptionsFlow`, interoperabilidad con `visonic_proxy` (PowerLink 3.1), **recepción ×3,35 más rápida**, seguridad endurecida en logs y batería completa de pruebas/CI. |
 
 - Historial completo: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
 - Notas detalladas: [Versiones e historial](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Version-History-ES)
