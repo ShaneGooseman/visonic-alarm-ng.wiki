@@ -7,6 +7,13 @@
 - Canonical change history: [`CHANGELOG.md`](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
 - Releases: [Releases](https://github.com/ShaneGooseman/visonic-alarm-ng/releases)
 
+## `1.2.2` — 2026-12-03
+
+Release: [`v1.2.2`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.2)
+
+- **Button availability guard (`button.py`):** `Download Image` stays unavailable until the integration has finished starting (`SystemStarted` and valid panel mode).
+- **Image ignore fix (`protocol/visonic.py`):** `getJPG` removes the requested zone from `image_ignore` so manual requests do not discard `F4` frames.
+
 ## `1.2.1` — 2026-12-03
 
 Release: [`v1.2.1`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.1)

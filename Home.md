@@ -2,7 +2,7 @@
 
 # Visonic Alarm Panel for Home Assistant
 
-**Current version:** [`1.2.1`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.1) — [release notes](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Version-History) · [Changelog](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
+**Current version:** [`1.2.2`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.2) — [release notes](https://github.com/ShaneGooseman/visonic-alarm-ng/wiki/Version-History) · [Changelog](https://github.com/ShaneGooseman/visonic-alarm-ng/blob/master/CHANGELOG.md)
 
 > **Minimum Home Assistant version:** Starting from `1.2.0`, this integration **only supports Home Assistant `2026.12.0` and newer** (Python 3.14+). Older Home Assistant versions are no longer supported.
 
@@ -39,6 +39,7 @@ This fork is versioned independently from the upstream project. The version disp
 
 | Version | Date | Highlights |
 |---|---|---|
+| [`1.2.2`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.2) | 2026-12-03 | Keeps `Download Image` unavailable until panel startup completes, and clears `image_ignore` on manual `getJPG` requests. |
 | [`1.2.1`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.1) | 2026-12-03 | Adds **Direct panel connection (no proxy)** (`direct_connection`) option and an on-demand **`Download Image`** button (`button.py`) for Camera PIR sensors when enabled. |
 | [`1.2.0`](https://github.com/ShaneGooseman/visonic-alarm-ng/releases/tag/v1.2.0) | 2026-12-03 | **Initial Visonic Alarm NG release (`visonic_alarm_ng`)** consolidating all improvements since the fork from `davesmeghead/visonic` (`0.12.6.0`): **HA `2026.12.0+` compatibility** (`DeviceInfo(...)`, `hacs.json` minimum `2026.12.0`), independent domain & brand assets, **layered `core/` + `protocol/` architecture**, native diagnostic/measurement zone entities (`Tamper`, `Battery`, `Temperature`, `Illuminance`), in-place `reconfigure` & `OptionsFlow`, `visonic_proxy` (PowerLink 3.1) interoperability, **×3.35 faster receive path**, hardened event-log security, and full test/CI suites. |
 
